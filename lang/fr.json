@@ -102,6 +102,7 @@
   "Error_FileNotFound": "Fichier introuvable : {0}",
   "Error_InvalidSave": "Le fichier n'est pas une sauvegarde Pokémon valide",
   "Error_PermissionDenied": "Permission refusée lors de la lecture du fichier",
+  "Error_BagNotSaved": "Exportation annulée : impossible d’enregistrer ces objets du sac (sac plein ou objet non pris en charge par le jeu) : {0}",
   "Error_Unknown": "Erreur inattendue : {0}",
   "SaveError_InvalidSave_Title": "Métamorph ne reconnaît pas cette forme",
   "SaveError_InvalidSave_Message": "Ce fichier n'est pas une sauvegarde Pokémon valide. Essayez un autre fichier.",

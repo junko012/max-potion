@@ -125,6 +125,7 @@
   "Error_FileNotFound": "File not found: {0}",
   "Error_InvalidSave": "The file is not a valid Pokémon save",
   "Error_PermissionDenied": "Permission denied reading file",
+  "Error_BagNotSaved": "Export cancelled: these bag items could not be saved (bag full, or item not supported by the game): {0}",
   "Error_Unknown": "Unexpected error: {0}",
   "SaveError_InvalidSave_Title": "Ditto doesn't recognize this shape",
   "SaveError_InvalidSave_Message": "That file isn't a valid Pokémon save. Try a different file.",

@@ -20,9 +20,8 @@ namespace Exxeguttor.UI.Services;
 ///   2. Cintas — mismo PKM de arriba, vía RibbonWriter (dos caminos: IRibbonIndex moderno o
 ///      interfaces IRibbonSetX viejas, según formato).
 ///   3. Entrenador — directo sobre SaveFile, sin clon (ver TrainerService.ApplyEdits).
-///   4. Mochila — reconstruir el pouch (array de tamaño FIJO, nunca cambia de largo — ver
-///      WritePipelineRoundTripTests.MutarMochila_SeReflejaInmediatamente) y reasignar
-///      save.Inventory completo.
+///   4. Mochila — BagWriteOps (capa App, con tests por juego): modifica las ranuras del pouch (array
+///      de tamaño FIJO) y reasigna save.Inventory completo.
 ///
 /// Llamar SIEMPRE después de que el usuario confirmó el modal de revisión (ConfirmExportCommand
 /// en MainWindowViewModel) y ANTES de PerformExportAsync/SaveFileService.SaveAsAsync — este
@@ -49,13 +48,24 @@ public class EditApplyService
 
     /// <summary>Punto de entrada único — aplica las tres/cuatro superficies, respetando
     /// IsIncluded en cada tarjeta. No hace nada si no hay save cargado.</summary>
-    public void ApplyIncluded(
+    /// <returns>Nombres de los objetos de la Mochila que no se pudieron guardar (vacío si todo se
+    /// escribió). Si hay alguno, no se aplicó ninguna edición y no se debe exportar.</returns>
+    public IReadOnlyList<string> ApplyIncluded(
         IEnumerable<EditedPokemonSummary> pokemonSummaries,
         EditedTrainerSummary? trainerSummary,
         IEnumerable<EditedBagPouchSummary> bagSummaries)
     {
         var save = _saveService.CurrentSave;
-        if (save == null) return;
+        if (save == null) return Array.Empty<string>();
+
+        // La Mochila va primero porque es todo o nada: si algo no se puede guardar, no se aplica ninguna
+        // edición y el save abierto queda intacto.
+        var notSaved = ApplyBags(save, bagSummaries);
+        if (notSaved.Count > 0) return notSaved;
+
+        // A partir de acá el save en memoria deja de ser el original: se olvidan los valores prístinos,
+        // para que volver una edición a su valor anterior cuente como cambio en la próxima exportación.
+        _editSession.ForgetPristine();
 
         foreach (var summary in pokemonSummaries)
         {
@@ -66,15 +76,7 @@ public class EditApplyService
         if (trainerSummary is { IsIncluded: true })
             ApplyTrainer();
 
-        foreach (var bag in bagSummaries)
-        {
-            if (!bag.IsIncluded) continue;
-            // Una tarjeta ahora agrupa TODAS las categorías tocadas de un mismo origen (ver
-            // EditedBagPouchSummary) — el checkbox de la tarjeta decide para todas juntas, pero
-            // cada categoría se sigue escribiendo por separado (son pouches físicos distintos).
-            foreach (var type in bag.PouchTypesIncluded)
-                ApplyBagPouch(save, type, bag.IsAlternateStorage);
-        }
+        return notSaved;
     }
 
     // ── 1 y 2: Pokémon + Cintas ─────────────────────────────────────────────────────────────
@@ -418,56 +420,34 @@ public class EditApplyService
 
     // ── 4: Mochila ───────────────────────────────────────────────────────────────────────────
 
-    private void ApplyBagPouch(SaveFile save, InventoryType type, bool isAlternateStorage = false)
+    /// <summary>Junta las cantidades editadas de las tarjetas tildadas y las escribe (la lógica vive en
+    /// <see cref="BagWriteOps"/>). Devuelve los nombres de los objetos que no se pudieron guardar.</summary>
+    private IReadOnlyList<string> ApplyBags(SaveFile save, IEnumerable<EditedBagPouchSummary> bags)
     {
-        var key = PokemonSlotKey.ForBag(type, isAlternateStorage);
-        var edits = _editSession.GetRawEdits(key);
-        if (edits == null || edits.Count == 0) return;
-
-        var inventory = save.Inventory.ToArray();
-
-        InventoryPouch? pouch;
-        if (isAlternateStorage)
+        var changes = new List<BagChange>();
+        var names = new Dictionary<int, string>();
+        foreach (var bag in bags)
         {
-            // Origen PC: un solo pouch físico real sirve a TODAS las categorías de ese
-            // origen (ver ItemInventoryService.GetItems) — no hay fallback a Items acá, si
-            // esta generación no tiene almacén aparte directamente no debería haber podido
-            // generarse esta tarjeta (BagViewModel.ShowStoreNav ya lo filtra).
-            pouch = inventory.FirstOrDefault(p => p.Type is InventoryType.PCItems or InventoryType.FreeSpace);
-        }
-        else
-        {
-            // Fallback al pouch genérico Items — mismo criterio que ItemInventoryService
-            // (lectura, ver sesión de categorización de Mochila / hotfix fix_database). En
-            // Gen1/2/4/5/6 puede no existir un pouch REAL dedicado para esta tile de UI (ej.
-            // "Bolas" en Gen1 — el juego solo tiene un pouch Items donde vive todo mezclado);
-            // sin este fallback la edición se descartaría en silencio acá abajo.
-            pouch = inventory.FirstOrDefault(p => p.Type == type)
-                ?? inventory.FirstOrDefault(p => p.Type == InventoryType.Items);
-        }
-        if (pouch == null) return;
-
-        // Array de tamaño FIJO — nunca se agrega/saca un slot, se busca el existente (para
-        // actualizar cantidad o vaciarlo) o el primer slot libre (Count==0) para un ítem
-        // nuevo. Confirmado con WritePipelineRoundTripTests.MutarMochila_SeReflejaInmediatamente
-        // (InventoryPouch.SetPouch tira ArgumentOutOfRangeException si el largo cambia).
-        var items = pouch.Items;
-        foreach (var (propName, value) in edits)
-        {
-            if (!int.TryParse(propName, out var itemId)) continue;
-            if (value is not int qty) continue;
-
-            var slot = Array.FindIndex(items, i => i.Index == itemId);
-            if (slot < 0)
+            if (!bag.IsIncluded) continue;
+            // Una tarjeta agrupa todas las categorías tocadas de un mismo origen (ver
+            // EditedBagPouchSummary): su checkbox decide para todas juntas.
+            foreach (var type in bag.PouchTypesIncluded)
             {
-                if (qty <= 0) continue; // no estaba y se está "sacando" — no hay nada que hacer
-                slot = Array.FindIndex(items, i => i.Count == 0);
-                if (slot < 0) continue; // pouch lleno, sin slots libres — se ignora en silencio
-            }
+                var edits = _editSession.GetRawEdits(PokemonSlotKey.ForBag(type, bag.IsAlternateStorage));
+                if (edits == null || edits.Count == 0) continue;
 
-            items[slot] = qty > 0 ? new InventoryItem { Index = itemId, Count = qty } : new InventoryItem();
+                var quantities = new Dictionary<int, int>();
+                foreach (var (propName, value) in edits)
+                {
+                    // BagViewModel registra BagItemEditValue (nombre + cantidad), no un int.
+                    if (!int.TryParse(propName, out var itemId) || value is not BagItemEditValue edit) continue;
+                    quantities[itemId] = edit.Quantity;
+                    names[itemId] = edit.ItemName;
+                }
+                changes.Add(new BagChange(type, bag.IsAlternateStorage, quantities));
+            }
         }
-        pouch.Items = items;
-        save.Inventory = inventory;
+
+        return BagWriteOps.Apply(save, changes).Select(id => names[id]).ToList();
     }
 }

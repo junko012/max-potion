@@ -102,6 +102,7 @@
   "Error_FileNotFound": "File non trovato: {0}",
   "Error_InvalidSave": "Il file non è un salvataggio Pokémon valido",
   "Error_PermissionDenied": "Permesso negato durante la lettura del file",
+  "Error_BagNotSaved": "Esportazione annullata: impossibile salvare questi strumenti della borsa (borsa piena o strumento non supportato dal gioco): {0}",
   "Error_Unknown": "Errore imprevisto: {0}",
   "SaveError_InvalidSave_Title": "Ditto non riconosce questa forma",
   "SaveError_InvalidSave_Message": "Quel file non è un salvataggio Pokémon valido. Prova con un altro file.",

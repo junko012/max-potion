@@ -102,6 +102,7 @@
   "Error_FileNotFound": "File tidak ditemukan: {0}",
   "Error_InvalidSave": "File bukan simpanan Pokémon yang valid",
   "Error_PermissionDenied": "Izin ditolak saat membaca file",
+  "Error_BagNotSaved": "Ekspor dibatalkan: item tas berikut tidak dapat disimpan (tas penuh atau item tidak didukung game): {0}",
   "Error_Unknown": "Kesalahan tak terduga: {0}",
   "SaveError_InvalidSave_Title": "Ditto tidak mengenali bentuk ini",
   "SaveError_InvalidSave_Message": "File itu bukan simpanan Pokémon yang valid. Coba file lain.",

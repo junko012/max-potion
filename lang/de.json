@@ -102,6 +102,7 @@
   "Error_FileNotFound": "Datei nicht gefunden: {0}",
   "Error_InvalidSave": "Die Datei ist kein gültiger Pokémon-Spielstand",
   "Error_PermissionDenied": "Zugriff auf die Datei verweigert",
+  "Error_BagNotSaved": "Export abgebrochen: Diese Beutel-Items konnten nicht gespeichert werden (Beutel voll oder Item vom Spiel nicht unterstützt): {0}",
   "Error_Unknown": "Unerwarteter Fehler: {0}",
   "SaveError_InvalidSave_Title": "Ditto erkennt diese Form nicht",
   "SaveError_InvalidSave_Message": "Diese Datei ist kein gültiger Pokémon-Spielstand. Versuchen Sie es mit einer anderen Datei.",

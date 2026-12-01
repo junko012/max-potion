@@ -104,6 +104,7 @@
   "Error_FileNotFound": "الملف غير موجود: {0}",
   "Error_InvalidSave": "الملف ليس ملف حفظ بوكيمون صالحاً",
   "Error_PermissionDenied": "تم رفض إذن قراءة الملف",
+  "Error_BagNotSaved": "أُلغي التصدير: تعذّر حفظ هذه الأغراض في الحقيبة (الحقيبة ممتلئة أو اللعبة لا تدعم الغرض): {0}",
   "Error_Unknown": "خطأ غير متوقع: {0}",
   "SaveError_InvalidSave_Title": "ديتو لا يتعرف على هذا الشكل",
   "SaveError_InvalidSave_Message": "هذا الملف ليس ملف حفظ بوكيمون صالحاً. جرّب ملفاً آخر.",

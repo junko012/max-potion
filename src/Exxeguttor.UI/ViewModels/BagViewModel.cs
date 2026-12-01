@@ -152,8 +152,24 @@ public class BagViewModel : INotifyPropertyChanged
         await PrewarmSpritesAsync(onProgress);
     }
 
+    /// <summary>Releé la mochila del save sin moverse del origen ni de la categoría que se está viendo.
+    /// Se usa después de exportar, para mostrar lo que quedó realmente guardado.</summary>
+    public void Reload()
+    {
+        var store = CurrentStore;
+        var type = _selectedPouch?.Type;
+        InitializeCore();
+        SwitchStore(store);
+        var tile = Pouches.FirstOrDefault(t => t.Type == type);
+        if (tile != null) SelectPouch(tile);
+    }
+
     private void InitializeCore()
     {
+        // Las filas cacheadas son del save (o de las ediciones) anteriores: sin esto, abrir otro save o
+        // descartar ediciones seguía mostrando las cantidades viejas.
+        _rowsCache.Clear();
+
         _bagPouches = _inventoryService.GetPouches(useAlternateStorage: false)
             .Select(p => new BagPouchTileViewModel(p.Type, p.OwnedCount, p.LegalItemCount))
             .ToList();

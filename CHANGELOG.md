@@ -3,6 +3,18 @@
 Format: [SemVer](https://semver.org/). The database has its own changelog in
 [max-potion-database](https://github.com/junko012/max-potion-database).
 
+## [1.0.2]
+
+### Fixed
+- **Bag changes were not saved.** In 1.0.0 and 1.0.1, items added, changed or removed in the bag (including PC item storage) appeared in the review window and the export reported success, but the exported save kept the old items. All games were affected.
+- After opening another save or discarding edits, the bag could keep showing the previous quantities.
+- A value changed back to its original after an export is now saved by the next export.
+- Cancelling the save dialog during an export no longer applies the pending edits to the open save.
+- Legends Z-A: items that the bundled PKHeX.Core version cannot store are no longer offered in the bag.
+
+### Added
+- If a bag item cannot be saved (for example, the pocket is full), the export is cancelled and the affected items are listed in the status bar.
+
 ## [1.0.1]
 
 ### Added

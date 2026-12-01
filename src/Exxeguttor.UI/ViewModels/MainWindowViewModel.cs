@@ -1590,11 +1590,16 @@ public class MainWindowViewModel : INotifyPropertyChanged
     private async Task ConfirmExportAsync()
     {
         IsReviewModalVisible = false;
-        // Pipeline de escritura real: aplica al SaveFile en memoria solo lo que quedó
-        // tildado (IsIncluded=true) en cada tarjeta — Pokémon, Entrenador y Mochila. Antes
-        // de esto, PerformExportAsync escribía el SaveFile tal cual estaba, sin aplicar
-        // ninguna edición (ver GAP CRÍTICO, ya resuelto). No hace nada si no hay ediciones
-        // pendientes en ninguna de las tres superficies.
+        // Las ediciones se aplican recién cuando ya se eligió el archivo: cancelar el diálogo no
+        // toca el save en memoria.
+        await PerformExportAsync(ApplyReviewedEdits);
+    }
+
+    /// <summary>Pipeline de escritura real: aplica al SaveFile en memoria solo lo que quedó tildado
+    /// (IsIncluded=true) en cada tarjeta — Pokémon, Entrenador y Mochila. False si no se debe exportar
+    /// (el motivo queda en la barra de estado).</summary>
+    private bool ApplyReviewedEdits()
+    {
         try
         {
             var releasesBefore = _editSession.Releases.Count;
@@ -1604,15 +1609,18 @@ public class MainWindowViewModel : INotifyPropertyChanged
                 IsReleaseToastVisible = false;
                 RefreshSlotPanels();      // los Pokémon repuestos vuelven a verse en su caja
             }
-            _editApply.ApplyIncluded(ReviewSummary, TrainerSummary, BagReviewSummary);
+            var notSaved = _editApply.ApplyIncluded(ReviewSummary, TrainerSummary, BagReviewSummary);
+            if (notSaved.Count == 0) return true;
+
+            SetIoStatus(StatusIconKind.OpenError, "Error_BagNotSaved", string.Join(", ", notSaved));
+            return false;
         }
         catch (Exception ex)
         {
             // Antes una excepción acá (ej. formato de PKM distinto al del save) cerraba la app.
             SetStatus("Error_Unknown", ex.Message);
-            return;
+            return false;
         }
-        await PerformExportAsync();
     }
 
     private void CancelReview()
@@ -1635,7 +1643,7 @@ public class MainWindowViewModel : INotifyPropertyChanged
         IsNotebookPulsing = false;
     }
 
-    private async Task PerformExportAsync()
+    private async Task PerformExportAsync(Func<bool>? applyEdits = null)
     {
         if (_fileDialog == null) return;
 
@@ -1661,6 +1669,7 @@ public class MainWindowViewModel : INotifyPropertyChanged
 
         var path = await _fileDialog.SaveFileAsAsync(_loc["Toolbar_Export_Tip"], suggestedName);
         if (path == null) return;
+        if (applyEdits != null && !applyEdits()) return;
 
         try
         {
@@ -1676,6 +1685,7 @@ public class MainWindowViewModel : INotifyPropertyChanged
             await _saveService.SaveAsAsync(path);
             var hadReleases = _editSession.Releases.Count > 0;
             _editSession.ClearAll(); // lo pendiente ya "se aplicó" a este export
+            Bag.Reload(); // las cantidades en pantalla salen otra vez del save
             if (hadReleases)
             {
                 // Las liberaciones ya están en el save exportado: se descartan los índices viejos y se relee todo.

@@ -125,6 +125,7 @@
   "Error_FileNotFound": "Archivo no encontrado: {0}",
   "Error_InvalidSave": "El archivo no es un guardado Pokémon válido",
   "Error_PermissionDenied": "Sin permiso para leer el archivo",
+  "Error_BagNotSaved": "Exportación cancelada: no se pudieron guardar estos objetos de la mochila (mochila llena u objeto no admitido por el juego): {0}",
   "Error_Unknown": "Error inesperado: {0}",
   "SaveError_InvalidSave_Title": "Ditto no reconoce esta forma",
   "SaveError_InvalidSave_Message": "Ese archivo no es un save de Pokémon válido. Probá con otro archivo.",

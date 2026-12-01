@@ -102,6 +102,7 @@
   "Error_FileNotFound": "未找到文件：{0}",
   "Error_InvalidSave": "该文件不是有效的宝可梦存档",
   "Error_PermissionDenied": "读取文件时权限被拒绝",
+  "Error_BagNotSaved": "已取消导出：以下背包道具无法保存（背包已满或游戏不支持该道具）：{0}",
   "Error_Unknown": "意外错误：{0}",
   "SaveError_InvalidSave_Title": "百变怪认不出这个形状",
   "SaveError_InvalidSave_Message": "该文件不是有效的宝可梦存档。请尝试其他文件。",

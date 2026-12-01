@@ -102,6 +102,7 @@
   "Error_FileNotFound": "ファイルが見つかりません：{0}",
   "Error_InvalidSave": "有効なポケモンのセーブファイルではありません",
   "Error_PermissionDenied": "ファイルの読み取り権限がありません",
+  "Error_BagNotSaved": "書き出しを中止しました。次のバッグの道具を保存できませんでした（バッグがいっぱいか、ゲームが対応していない道具です）：{0}",
   "Error_Unknown": "予期しないエラー：{0}",
   "SaveError_InvalidSave_Title": "メタモンもこのすがたは知らない",
   "SaveError_InvalidSave_Message": "このファイルは有効なポケモンのセーブではありません。別のファイルをお試しください。",

@@ -37,14 +37,14 @@ namespace Exxeguttor.App.Services;
 /// públicos) es un eje ortogonal a la categoría, equivalente a cómo BoxViewModel navega Cajas:
 ///   - Mochila: cada categoría busca SU pouch real por <c>Type</c> en <c>save.Inventory</c>,
 ///     con fallback al pouch genérico <c>Items</c> si esta generación no tiene uno dedicado
-///     (ver EditApplyService.ApplyBagPouch, mismo fallback en escritura).
+///     (ver BagWriteOps, mismo fallback en escritura).
 ///   - PC: un ÚNICO pouch físico real (<c>PCItems</c>/<c>FreeSpace</c>) sirve a TODAS las
 ///     categorías — mismas tiles, pero leyendo/escribiendo cantidades del pouch de PC en vez
 ///     del de Mochila.
 ///
 /// ⚠️ Solo lectura. Las ediciones de cantidad se trackean como pendientes en
 /// EditSessionService (Exxeguttor.UI) — nada de esto escribe todavía sobre el SaveFile real
-/// (ver EditApplyService.ApplyBagPouch para el camino de escritura — recibe el mismo
+/// (ver BagWriteOps para el camino de escritura — recibe el mismo
 /// <c>RawItemId</c> expuesto acá como <c>BagItemInfo.ItemId</c>, sin traducir nada más).
 /// </summary>
 public class ItemInventoryService
@@ -84,7 +84,9 @@ public class ItemInventoryService
             if (realPouch == null) continue; // defensivo — no debería pasar en ninguno de los dos casos
 
             // RawItemId (no ItemId) — ver comentario de clase, punto 4.
-            var rawIdsInTile = group.Select(r => r.RawItemId).ToHashSet();
+            var rawIdsInTile = group.Select(r => r.RawItemId)
+                .Where(id => BagWriteOps.CanStore(realPouch, id)) // lo que el save no puede guardar no se cuenta
+                .ToHashSet();
             var owned = realPouch.Items.Count(i => i.Count > 0 && rawIdsInTile.Contains(i.Index));
             result.Add(new BagPouchInfo(type, realPouch.MaxCount, owned, rawIdsInTile.Count));
         }
@@ -120,6 +122,8 @@ public class ItemInventoryService
         var rowsInTile = PokemonDatabase.Instance.GetItemPouchRows(gameId)
             .Where(r => r.UserPouchCategory == typeName)
             .Where(r => !hidden.Contains(r.ItemId) || ownedByRawIndex.ContainsKey(r.RawItemId))
+            // Tampoco los que el save no puede guardar (Z-A: objetos que esta versión de PKHeX no admite).
+            .Where(r => BagWriteOps.CanStore(realPouch, r.RawItemId))
             .ToList();
         if (rowsInTile.Count == 0) return result;
 
@@ -176,7 +180,7 @@ public class ItemInventoryService
                 desc = dbDescriptions.TryGetValue(row.ItemId, out var text) ? text : db?.Description ?? string.Empty;
 
             // RawItemId (no ItemId) — ver comentario de clase, punto 4. Se expone como
-            // BagItemInfo.ItemId: EditApplyService.ApplyBagPouch matchea directo contra esto.
+            // BagItemInfo.ItemId: BagWriteOps matchea directo contra esto.
             var qty = ownedByRawIndex.TryGetValue(row.RawItemId, out var c) ? c : 0;
             result.Add(new BagItemInfo(row.RawItemId, name, desc, qty, realPouch.MaxCount, displayName));
             if (isMachine) machineNames.Add(name);
@@ -240,7 +244,7 @@ public readonly record struct BagPouchInfo(InventoryType Type, int MaxCount, int
 ///
 /// ⚠️ ItemId acá es <c>ItemGameCodes.RawItemId</c> (el índice real de PKHeX.Core para ESTE
 /// juego), NO el ItemId unificado de pokemon.db — ver comentario de clase de
-/// ItemInventoryService, punto 4. EditApplyService.ApplyBagPouch lo usa tal cual para matchear
+/// ItemInventoryService, punto 4. BagWriteOps lo usa tal cual para matchear
 /// contra <c>pouch.Items[].Index</c>, sin traducir nada más.
 ///
 /// <paramref name="Name"/> es la llave de pokemon.db (inglés): sigue siendo la del sprite.

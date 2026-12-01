@@ -295,6 +295,11 @@ public class EditSessionService
             pristine[propertyName] = value;
     }
 
+    /// <summary>Descarta los valores prístinos. Se llama al aplicar las ediciones al save: desde ese
+    /// momento ya no representan lo que hay guardado, y sin esto <see cref="RecordEdit"/> daría por
+    /// revertido (y no exportaría) un valor devuelto al original después de una exportación.</summary>
+    public void ForgetPristine() => _pristineValues.Clear();
+
     /// <summary>Llamado desde PokemonEditorViewModel.Set&lt;T&gt; en cada cambio real (fuera de una carga).
     /// Si el nuevo valor coincide con el valor prístino (ver CapturePristine), se considera que
     /// la edición se revirtió y se borra la entrada — así tildar y destildar algo (o volver a
