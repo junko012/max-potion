@@ -75,6 +75,8 @@ public partial class SplashWindow : Window
     public SplashWindow()
     {
         InitializeComponent();
+        // Misma fuente que «Acerca de»: la versión compilada (<Version> del .csproj o el tag del release).
+        VersionText.Text = $"v{Exxeguttor.UI.Services.AppInfo.Version}";
         // El splash corre antes de que exista MainWindowViewModel: lee el mismo idioma guardado/del sistema.
         try
         {

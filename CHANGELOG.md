@@ -3,6 +3,12 @@
 Format: [SemVer](https://semver.org/). The database has its own changelog in
 [max-potion-database](https://github.com/junko012/max-potion-database).
 
+## [1.0.3]
+
+### Fixed
+- The loading screen now shows the real app version (it was always `v0.1.0`).
+- The `.deb` package accepts `libicu78`, the ICU version shipped by Ubuntu 26.04.
+
 ## [1.0.2]
 
 ### Fixed
