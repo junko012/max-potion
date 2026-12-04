@@ -107,6 +107,7 @@ public class App : Application
                 // Desde acá los errores no controlados se muestran en «Algo salió mal» (además del registro).
                 CrashHandler.SetSink(ex => vm.Help.ShowCrash(ex));
                 vm.NotifyDbCompatibility();
+                _ = vm.UpdateIndicator.EnsureCheckedAsync();   // en segundo plano; sin conexión no muestra nada
 
                 // Encolamos el mensaje final ACÁ, antes de mostrar nada — así el carrusel
                 // ya tiene toda la secuencia completa en cola (los 4 mensajes de carga real

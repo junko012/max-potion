@@ -31,7 +31,7 @@ public class RibbonNamesTests
         var ribbons = GameInfo.GetStrings(code).Ribbons;
         foreach (var idx in AllIndexes())
         {
-            var prop = idx.GetPropertyName();
+            var prop = idx.PropertyName;
             Assert.True(ribbons.GetNameSafe(prop, out var name), $"{code}: {idx} ({prop}) sin nombre");
             Assert.False(string.IsNullOrWhiteSpace(name), $"{code}: {idx} con nombre vacío");
         }
@@ -42,7 +42,7 @@ public class RibbonNamesTests
     public void LosNombres_NoSeRepitenDentroDeUnIdioma(string code)
     {
         var ribbons = GameInfo.GetStrings(code).Ribbons;
-        var names = AllIndexes().Select(i => { ribbons.GetNameSafe(i.GetPropertyName(), out var n); return n; }).ToList();
+        var names = AllIndexes().Select(i => { ribbons.GetNameSafe(i.PropertyName, out var n); return n; }).ToList();
         Assert.Equal(names.Count, names.Distinct().Count());
     }
 }

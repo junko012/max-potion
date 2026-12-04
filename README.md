@@ -2,7 +2,7 @@
 
 A Pokémon save file editor, native to Linux and also available on other platforms.
 
-> Built on [PKHeX.Core](https://github.com/kwsch/PKHeX) **25.11.07** with a native UI by [Avalonia UI](https://avaloniaui.net/) 11.3.8, running on **.NET 9** (bundled, nothing to install).
+> Built on [PKHeX.Core](https://github.com/kwsch/PKHeX) **26.10.18** with a native UI by [Avalonia UI](https://avaloniaui.net/) 11.3.8, running on **.NET 10** (bundled, nothing to install).
 > No Wine, no .NET install. **Works offline.**
 
 [Install](#install) · [Features](#features) · [Languages](#languages) · [Report issues](#reporting-issues-and-suggestions)
@@ -13,7 +13,7 @@ A Pokémon save file editor, native to Linux and also available on other platfor
 
 Max Potion started from a personal need. On Linux I was using web-based PKHeX implementations and never quite liked them, so I set out to build a native version. Drawing on what I learned in my student years, I aimed for a coherent, easy-to-use interface..
 
-- **Works offline.** The data ships inside the app, in a SQLite database ([max-potion-database](https://github.com/junko012/max-potion-database)) that other projects can reuse.
+- **Works offline.** The only network request is a version check against GitHub when the app starts (it fails silently without a connection). The data ships inside the app, in a SQLite database ([max-potion-database](https://github.com/junko012/max-potion-database)) that other projects can reuse.
 - **Built-in movesets and learnsets**, with a move picker and recommended sets.
 - **Legality that explains itself:** diagnosis, automatic fixes and "Recreate with a valid encounter".
 - **13 interface languages**, with the data language selectable independently.
@@ -33,7 +33,7 @@ Max Potion started from a personal need. On Linux I was using web-based PKHeX im
 - Numeric and date fields limited to valid types and ranges.
 - The database is opened read-only; the app checks its compatibility at startup.
 
-Supports the games and generations supported by PKHeX.Core 25.11.07. Support for newer PKHeX.Core versions is in progress.
+Supports the games and generations supported by PKHeX.Core 26.10.18.
 
 ---
 
@@ -57,25 +57,25 @@ Packages include the app, the database and all 13 interface languages (there is 
 ### Fedora / openSUSE
 ```bash
 sudo rpm --import maxpotion-signing-key.asc
-sudo dnf install ./maxpotion-1.0.3-1.x86_64.rpm      # openSUSE: sudo zypper install ./maxpotion-1.0.3-1.x86_64.rpm
+sudo dnf install ./maxpotion-1.1.0-1.x86_64.rpm      # openSUSE: sudo zypper install ./maxpotion-1.1.0-1.x86_64.rpm
 ```
 
 ### Ubuntu / Debian
 ```bash
-sudo apt install ./maxpotion_1.0.3_amd64.deb
+sudo apt install ./maxpotion_1.1.0_amd64.deb
 ```
 
 ### AppImage (any distro)
 ```bash
-chmod +x MaxPotion-1.0.3-x86_64.AppImage
-./MaxPotion-1.0.3-x86_64.AppImage
+chmod +x MaxPotion-1.1.0-x86_64.AppImage
+./MaxPotion-1.1.0-x86_64.AppImage
 ```
 If it does not start because FUSE is missing, run it with `--appimage-extract-and-run`.
 
 ### Portable (any distro)
 ```bash
-tar -xzf MaxPotion-1.0.3-linux-x64.tar.gz
-./MaxPotion-1.0.3-linux-x64/maxpotion
+tar -xzf MaxPotion-1.1.0-linux-x64.tar.gz
+./MaxPotion-1.1.0-linux-x64/maxpotion
 ```
 
 ### Windows
@@ -109,9 +109,9 @@ The `.rpm` is signed with the same key: after `rpm --import maxpotion-signing-ke
 |---|---|
 | Linux | x86_64, a graphical desktop (GNOME, KDE, XFCE…), glibc 2.31 or newer (Ubuntu 20.04+, Debian 11+, current Fedora/openSUSE) |
 | Windows | Windows 10 or 11, 64-bit |
-| macOS | macOS 13 or newer, Apple Silicon or Intel |
+| macOS | macOS 14 or newer, Apple Silicon or Intel |
 
-`libicu` is recommended on Linux (if it is missing, the AppImage starts in invariant mode). The .NET 9 runtime is included in every package; you do not need to install it.
+`libicu` is recommended on Linux (if it is missing, the AppImage starts in invariant mode). The .NET 10 runtime is included in every package; you do not need to install it.
 
 ---
 
@@ -176,7 +176,7 @@ App/database compatibility is controlled by the database *schema*; see [docs/VER
 ## Building from source
 
 ```bash
-# Requirement: .NET 9 SDK
+# Requirement: .NET 10 SDK
 git clone https://github.com/junko012/max-potion.git
 cd max-potion
 dotnet build exxeguttor.sln

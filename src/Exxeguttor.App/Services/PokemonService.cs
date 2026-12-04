@@ -390,7 +390,7 @@ public class PokemonService
         if (pkm != null && pkm.GetType() != save.PKMType)
         {
             pkm = EntityConverter.TryMakePKMCompatible(pkm, save.BlankPKM, out var fmtResult, out var fmtConverted)
-                  && fmtResult.IsSuccess() && fmtConverted != null && fmtConverted.GetType() == save.PKMType
+                  && fmtResult.IsSuccess && fmtConverted != null && fmtConverted.GetType() == save.PKMType
                 ? fmtConverted
                 : null;
         }
@@ -577,7 +577,7 @@ public class PokemonService
         // por PKHeX (el máximo). Solo Furfrou: el resto de argumentos de forma ya los resuelve el flujo
         // de evolución (neededFormArgument).
         if (pkm is IFormArgument && pkm.Species == (ushort)Species.Furfrou && pkm.Form != 0)
-            pkm.SetSuggestedFormArgument();
+            SetSuggestedFormArgument(pkm);
 
         // Gen 6/7: el patrón de Scatterbug/Spewpa/Vivillon sale de la región de la consola 3DS y del
         // país/subregión del entrenador de origen (PKHeX: FormVivillonInvalid / GeoHardwareInvalid si no
@@ -1040,6 +1040,15 @@ public class PokemonService
                                 built.Form = form;
                                 TrySetVivillonRegion(built);
                             }
+                            // PKHeX 26 trata a Furfrou como Rotom/Castform: sus encuentros (huevo y salvaje) salen
+                            // siempre en forma 0, porque el corte es un cambio posterior al encuentro (peluquería).
+                            // Se aplica la forma pedida y su argumento de forma (días de corte restantes).
+                            if (form != 0 && built.Form != form && built.Species == (ushort)Species.Furfrou
+                                && built is IFormArgument && save.Generation is 6 or 7)
+                            {
+                                built.Form = form;
+                                SetSuggestedFormArgument(built);
+                            }
                             if (form != 0 && built.Form != form)
                                 break;
                             if (preferExactBase && built.Form != 0)
@@ -1062,7 +1071,7 @@ public class PokemonService
                         if (crossedGenerationBoundary)
                         {
                             if (!EntityConverter.TryMakePKMCompatible(built, save.BlankPKM, out var transferResult, out var transferred)
-                                || !transferResult.IsSuccess() || transferred is null)
+                                || !transferResult.IsSuccess || transferred is null)
                                 break;
                             built = transferred;
 
@@ -1354,6 +1363,18 @@ public class PokemonService
             Language = entity.Language,
         };
         ApplyHandlerUpdate(entity, handler);
+    }
+
+    /// <summary>
+    /// PKHeX 26 pide el historial evolutivo para decidir si el argumento de forma puede quedar en 0
+    /// (Hoopa en SV/Z-A, Farfetch'd de Galar, Gimmighoul...). Antes lo decidía por formato. Se saca del
+    /// propio análisis de legalidad del Pokémon, que es la fuente que usa PKHeX al validar.
+    /// </summary>
+    private static void SetSuggestedFormArgument(PKM pkm, ushort originalSpecies = 0)
+    {
+        if (pkm is not IFormArgument) return;
+        var history = new LegalityAnalysis(pkm).Info.EvoChainsAllGens;
+        pkm.SetSuggestedFormArgument(pkm.Species, pkm.Form, pkm.Context, history, originalSpecies);
     }
 
     private static void MarkAsTradedByFriend(PKM entity)
@@ -1920,7 +1941,7 @@ public class PokemonService
             // next.LevelUp al nivel acumulado (una vez por paso, igual que
             // EvolutionUtil.ConditionEncounterNoMet en PKHeX) y respeta además el piso
             // absoluto de la especie (Omanyte→Omastar Nv.40, etc.) con Math.Max.
-            if (next.Method.IsLevelUpRequired())
+            if (next.Method.IsLevelUpRequired)
                 requiredLevel = (byte)Math.Max(requiredLevel + next.LevelUp, next.Level);
 
             // Gen3 — único caso confirmado donde PKHeX vuelve a verificar la "evidencia"
@@ -1937,7 +1958,7 @@ public class PokemonService
             // Escavalier, Accelgor, Aromatisse, Slurpuff, Huntail, Gorebyss, Trevenant y
             // Gourgeist salían todos con "Encuentro" inválido en Gen6 (en Gen1-5 no hay
             // campo de HT, por eso allá nunca se notó). Ver MarkAsTradedByFriend.
-            if (next.Method.IsTrade())
+            if (next.Method.IsTrade)
                 neededTrade = true;
 
             // Gen4+: evoluciones que exigen CONOCER un movimiento concreto — PKHeX guarda ESE
@@ -2033,7 +2054,7 @@ public class PokemonService
                     }
                 }
                 if (neededFormArgument)
-                    built.SetSuggestedFormArgument(originalSpeciesForFormArgument);
+                    SetSuggestedFormArgument(built, originalSpeciesForFormArgument);
                 if (built.Format >= 4)
                     FixupAfterEvolution(built, enc);
                 if (neededTrade)
@@ -2322,7 +2343,7 @@ public class PokemonService
         // en esa forma; PKHeX marca FormArgumentInvalid si queda en 0.
         if ((pkm.Species == (int)Species.Hoopa && form == 1 || pkm.Species == (int)Species.Furfrou && form != 0)
             && pkm is IFormArgument)
-            pkm.SetSuggestedFormArgument();
+            SetSuggestedFormArgument(pkm);
 
         // Ogerpon: el Tipo Tera está atado a la máscara (TeraTypeUtil.IsValidOgerpon lo exige)
         if (pkm.Species == (int)Species.Ogerpon && pkm is ITeraType tera)

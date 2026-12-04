@@ -99,7 +99,7 @@ public static class RibbonWriter
                 if (pkm is IRibbonSetEvent3 c_ChampionNational) { c_ChampionNational.RibbonChampionNational = value; return true; }
                 return false;
             case RibbonIndex.World:
-                if (pkm is IRibbonSetEvent4 c_World) { c_World.RibbonWorld = value; return true; }
+                if (pkm is IRibbonSetEvent3 c_World) { c_World.RibbonWorld = value; return true; }
                 return false;
             case RibbonIndex.Classic:
                 if (pkm is IRibbonSetEvent4 c_Classic) { c_Classic.RibbonClassic = value; return true; }

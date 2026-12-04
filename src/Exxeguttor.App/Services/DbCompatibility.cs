@@ -71,10 +71,10 @@ public sealed record DbCompatibilityResult(DbCompatibilityStatus Status, DbVersi
 public static class DbCompatibility
 {
     /// <summary>Schema de <c>pokemon.db</c> que entiende este app. Subir solo junto con una DB de schema nuevo.</summary>
-    public const int RequiredSchema = 1;
+    public const int RequiredSchema = 2;
 
     /// <summary>Datos más viejos aceptados dentro del schema requerido.</summary>
-    public static readonly DbDataVersion MinData = new(2026, 6, 0);
+    public static readonly DbDataVersion MinData = new(2026, 12, 0);
 
     /// <summary>Lee la versión de la DB: <c>Metadata</c> (SchemaVersion, DataVersion, BuildDate, Generator);
     /// si falta SchemaVersion cae a <c>PRAGMA user_version</c>. null si no hay forma de saberla.</summary>

@@ -90,22 +90,12 @@ public static class RegionalFormCatalog
                     && save.Personal.IsPresentInGame((ushort)f.Species, f.Form)
                     && !IsNotObtainable(f, save.Version));
 
-    /// <summary>Formas que la tabla de personal de un juego marca como presentes pero que
-    /// PKHeX no puede validar como legales en él, así que no se ofrecen en el selector (el combo
-    /// de forma no las ofrece tampoco: son regionales). Hoy, solo en Legends: Z-A: el Stunfisk de
-    /// Galar no tiene ningún encuentro legal (solo "huevo", con movimientos y transferencia
-    /// inválidos) y el Avalugg de Hisui solo encaja como captura salvaje de Legends: Arceus, que
-    /// exige alfa, IVs y "plus flags" de Z-A que BuildPokemon no genera.</summary>
-    private static readonly (int Species, byte Form, GameVersion Game)[] NotObtainable =
-    [
-        (618, 1, GameVersion.ZA),   // Stunfisk de Galar
-        (713, 1, GameVersion.ZA),   // Avalugg de Hisui
-        // PKHeX 25.11.07 marca TransferBad a todo PA9 cuyo origen no es Z-A (regla de HOME aún en
-        // construcción: "TODO: ZA HOME Compatibility"), y estas dos formas solo existen en Z-A
-        // por transferencia (Legends: Arceus → HOME). Revisar al actualizar PKHeX.
-        (705, 1, GameVersion.ZA),   // Sliggoo de Hisui
-        (706, 1, GameVersion.ZA),   // Goodra de Hisui
-    ];
+    /// <summary>Formas que la tabla de personal de un juego marca como presentes pero que PKHeX no puede
+    /// validar como legales en él, así que no se ofrecen en el selector. Con PKHeX.Core 25.11.07 había
+    /// cuatro en Legends: Z-A (Stunfisk de Galar, Avalugg, Sliggoo y Goodra de Hisui); con la 26 las
+    /// cuatro salen legales y la lista queda vacía. El test CreationLegalitySweepTests avisa si alguna
+    /// forma ofrecida sale ilegal.</summary>
+    private static readonly (int Species, byte Form, GameVersion Game)[] NotObtainable = [];
 
     private static bool IsNotObtainable(RegionalForm f, GameVersion game) =>
         NotObtainable.Any(n => n.Species == f.Species && n.Form == f.Form && n.Game == game);

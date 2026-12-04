@@ -68,7 +68,8 @@ public sealed class LicenseItemViewModel : INotifyPropertyChanged
 
 /// <summary>
 /// Menú Ayuda: «Acerca de», Atajos y Reportar un error (mockups/help_about). Un solo panel visible a la vez.
-/// La app no envía nada: «Reportar» abre el formulario de GitHub en el navegador, ya prellenado.
+/// «Reportar» abre el formulario de GitHub en el navegador, ya prellenado. La única petición de red de la app es la
+/// comprobación de versión (<see cref="UpdateCheck"/>) al iniciar y al abrir «Acerca de»; sin conexión no se muestra nada.
 /// </summary>
 public sealed class HelpViewModel : INotifyPropertyChanged
 {
@@ -83,8 +84,9 @@ public sealed class HelpViewModel : INotifyPropertyChanged
 
     public LocalizationService Loc => _loc;
 
-    public HelpViewModel(LocalizationService loc, Func<DiagnosticsInfo> diagnostics, Action showTips, Func<string, Task> copyToClipboard)
+    public HelpViewModel(LocalizationService loc, UpdateIndicator update, Func<DiagnosticsInfo> diagnostics, Action showTips, Func<string, Task> copyToClipboard)
     {
+        Update = update;
         _loc = loc; _diag = diagnostics; _showTips = showTips; _copy = copyToClipboard;
         _noticeTimer.Tick += (_, _) => { _noticeTimer.Stop(); Notice = ""; };
 
@@ -150,7 +152,7 @@ public sealed class HelpViewModel : INotifyPropertyChanged
     {
         Notice = "";
         _panel = p;
-        if (p == HelpPanel.About) { Raise(nameof(SystemText)); }
+        if (p == HelpPanel.About) { Raise(nameof(SystemText)); _ = Update.EnsureCheckedAsync(); }
         if (p == HelpPanel.Report) { Raise(nameof(ReportPreview)); }
         RaisePanel();
     }
@@ -215,7 +217,10 @@ public sealed class HelpViewModel : INotifyPropertyChanged
     }
     public bool HasBuildLine => BuildLine.Length > 0;
     public string CreatorAlias => AppLinks.CreatorAlias;
-    public string EngineLine => $"PKHeX.Core {AppInfo.PkhexVersion} · Avalonia {AppInfo.AvaloniaVersion} · {AppInfo.DotNet}";
+    public string EngineLine => $"PKHeX.Core {AppInfo.PkhexVersion} · Avalonia {AppInfo.AvaloniaVersion} · {AppInfo.DotNet} · pokemon.db {AppInfo.DatabaseVersion}";
+
+    /// <summary>Semáforo de versión nueva (compartido con la barra superior de la ventana principal).</summary>
+    public UpdateIndicator Update { get; }
 
     // ── Reportar un error ─────────────────────────────────────────────────────────────────
 

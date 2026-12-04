@@ -592,6 +592,15 @@ public class EditSessionService
             if (preview is PA9 pvPa9 && edits.TryGetValue("IsAlpha", out var pvIa9) && pvIa9 is bool pvIa9Bool)
                 pvPa9.IsAlpha = pvIa9Bool;
 
+            // Cintas ("Ribbon:<RibbonIndex>"): mismo mapeo que EditApplyService.ApplyFieldsToPkm. Sin esto el
+            // diagnóstico no veía las cintas marcadas o desmarcadas hasta exportar y reabrir el save.
+            foreach (var (propName, ribbonVal) in edits)
+            {
+                if (!propName.StartsWith("Ribbon:", StringComparison.Ordinal) || ribbonVal is not bool ribbonBool) continue;
+                if (Enum.TryParse<RibbonIndex>(propName["Ribbon:".Length..], out var ribbonIdx))
+                    RibbonWriter.TrySet(preview, ribbonIdx, ribbonBool);
+            }
+
             if ((edits.TryGetValue("Nature", out var natVal) && natVal is string natStr) ||
                 (edits.TryGetValue("SelectedNature", out natVal) && natVal is string natStr2 && (natStr = natStr2) != null))
             {

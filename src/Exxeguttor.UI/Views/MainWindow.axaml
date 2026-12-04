@@ -533,14 +533,37 @@
 
                     <Border DockPanel.Dock="Top" Height="40" BorderThickness="0,0,0,1"
                             Padding="16,0">
-                        <Grid ColumnDefinitions="*,Auto">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
                             <TextBlock Grid.Column="0" VerticalAlignment="Center">
                                 <Run Text="{Binding Trainer.GameName}" FontWeight="SemiBold"/>
                                 <Run Text=" · "/>
                                 <Run Text="{Binding Trainer.Generation, StringFormat='Gen {0}'}"/>
                             </TextBlock>
 
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="14"
+                            <!-- Semáforo de versión: verde = última versión, ámbar = hay una más nueva (clic: página de
+                                 releases). Sin conexión no se muestra. A la izquierda de Tips/Libreta/Guardar. -->
+                            <Button Grid.Column="1" Padding="8,3" Margin="0,0,18,0" HorizontalAlignment="Right"
+                                    VerticalAlignment="Center" Background="Transparent" BorderThickness="0"
+                                    IsVisible="{Binding UpdateIndicator.HasInfo}"
+                                    Command="{Binding Help.CheckUpdatesCommand}"
+                                    ToolTip.Tip="{Binding UpdateIndicator.Text}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <!-- Poké Ball: mitad superior = estado (verde última versión, ámbar hay una nueva), inferior blanca -->
+                                    <Viewbox Width="20" Height="20" VerticalAlignment="Center">
+                                        <Canvas Width="24" Height="24">
+                                            <Path Data="M2,12 A10,10 0 0 1 22,12 Z" Fill="{Binding UpdateIndicator.Brush}"/>
+                                            <Path Data="M2,12 A10,10 0 0 0 22,12 Z" Fill="White"/>
+                                            <Ellipse Width="20" Height="20" Canvas.Left="2" Canvas.Top="2" Stroke="#1F2937" StrokeThickness="1.6"/>
+                                            <Path Data="M2,12 H22" Stroke="#1F2937" StrokeThickness="1.6"/>
+                                            <Ellipse Width="7" Height="7" Canvas.Left="8.5" Canvas.Top="8.5" Fill="White" Stroke="#1F2937" StrokeThickness="1.6"/>
+                                        </Canvas>
+                                    </Viewbox>
+                                    <TextBlock Text="{Binding UpdateIndicator.Text}" FontSize="12" VerticalAlignment="Center"
+                                               IsVisible="{Binding UpdateIndicator.IsAvailable}"/>
+                                </StackPanel>
+                            </Button>
+
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="14"
                                         VerticalAlignment="Center">
                                 <!-- Tips: modal de ayuda general de la app. Primero en la fila
                                      a propósito (grupo "informativo" junto a Libreta, antes de

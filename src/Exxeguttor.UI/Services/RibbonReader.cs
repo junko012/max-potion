@@ -47,7 +47,7 @@ public static class RibbonReader
             RibbonIndex.ChampionRegional => (pkm as IRibbonSetEvent3)?.RibbonChampionRegional,
             RibbonIndex.ChampionNational => (pkm as IRibbonSetEvent3)?.RibbonChampionNational,
 
-            RibbonIndex.World => (pkm as IRibbonSetEvent4)?.RibbonWorld,
+            RibbonIndex.World => (pkm as IRibbonSetEvent3)?.RibbonWorld,
             RibbonIndex.Classic => (pkm as IRibbonSetEvent4)?.RibbonClassic,
             RibbonIndex.Premier => (pkm as IRibbonSetEvent4)?.RibbonPremier,
             RibbonIndex.Event => (pkm as IRibbonSetEvent4)?.RibbonEvent,

@@ -19,10 +19,11 @@ public class CreatableSpeciesTests
     }
 
     [Fact]
-    public void ZA_sigue_ofreciendo_especies_que_llegan_por_transferencia()
+    public void ZA_oculta_especies_que_ya_no_salen_legales_con_PKHeX_26()
     {
-        // Sandshrew no está en la tabla de Z-A pero es legal (HOME): no debe ocultarse.
-        Assert.DoesNotContain(27, CreatableSpecies.HiddenIn(GameVersion.ZA));
+        // Con PKHeX 25.11.07 el Sandshrew de Kanto llegaba por transferencia (HOME) y se ofrecía.
+        // Con PKHeX 26 no sale legal en Z-A (ni su forma de Alola), así que la base de datos schema 2 lo oculta.
+        Assert.Contains(27, CreatableSpecies.HiddenIn(GameVersion.ZA));
     }
 
     [Theory]

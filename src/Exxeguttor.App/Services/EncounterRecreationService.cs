@@ -356,7 +356,7 @@ public static class EncounterRecreationService
 
     private static readonly string[] IdentityProps =
     [
-        nameof(PKM.PID), nameof(PKM.EncryptionConstant), nameof(PKM.Nature), "StatNature", nameof(PKM.Gender),
+        nameof(PKM.PID), nameof(PKM.EncryptionConstant), nameof(PKM.Nature), nameof(PKM.StatAlignment), nameof(PKM.Gender),
         nameof(PKM.Ability), "AbilityNumber", "HeightScalar", "WeightScalar", "Scale",
     ];
 
@@ -402,7 +402,7 @@ public static class EncounterRecreationService
     internal static void RaiseAwakenedToMinimum(PB7 pb7)
     {
         Span<byte> required = stackalloc byte[6];
-        AwakeningUtil.SetExpectedMinimumAVs(required, pb7);
+        AwakeningUtil.SetExpectedMinimumAVs(pb7, required);
         Span<byte> current = stackalloc byte[6];
         AwakeningUtil.AwakeningGetVisual(pb7, current);
         for (var i = 0; i < current.Length; i++)

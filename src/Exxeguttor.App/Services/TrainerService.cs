@@ -42,12 +42,13 @@ public class TrainerService
         {
             var prop = save.GetType().GetProperty("BadgeCount");
             if (prop != null)
-                return (int)(prop.GetValue(save) ?? 0);
+                return Convert.ToInt32(prop.GetValue(save) ?? 0);
 
             var badges = save.GetType().GetProperty("Badges");
             if (badges != null)
             {
-                int flags = (int)(badges.GetValue(save) ?? 0);
+                // PKHeX 26: Badges pasó de int a byte en Gen 4; un cast directo a int falla con el tipo exacto.
+                int flags = Convert.ToInt32(badges.GetValue(save) ?? 0);
                 return CountBits(flags);
             }
             return 0;
@@ -90,14 +91,30 @@ public class TrainerService
     {
         try
         {
-            var prop = save.GetType().GetProperty(propertyName);
+            var (target, prop) = FindProperty(save, propertyName);
             if (prop == null) return -1;
-            var raw = prop.GetValue(save);
+            var raw = prop.GetValue(target);
             if (raw == null) return 0;
             try { return Convert.ToInt32(raw); }
             catch (OverflowException) { return int.MaxValue; }
         }
         catch { return -1; }
+    }
+
+    /// <summary>Busca la propiedad en el save y, si no está, en el bloque pequeño de Gen 3. PKHeX 26 movió
+    /// los BP de Esmeralda de <c>SAV3E.BP</c> a <c>SAV3E.SmallBlock.BP</c>; sin esto el campo se ocultaba
+    /// sin ningún aviso.</summary>
+    private static (object Target, System.Reflection.PropertyInfo? Property) FindProperty(SaveFile save, string name)
+    {
+        var prop = save.GetType().GetProperty(name);
+        if (prop != null) return (save, prop);
+        if (save is SAV3 sav3)
+        {
+            object block = sav3.SmallBlock;
+            var blockProp = block.GetType().GetProperty(name);
+            if (blockProp != null) return (block, blockProp);
+        }
+        return (save, null);
     }
 
     private static int CountBits(int value)
@@ -135,10 +152,10 @@ public class TrainerService
     {
         try
         {
-            var prop = save.GetType().GetProperty(propertyName);
+            var (target, prop) = FindProperty(save, propertyName);
             if (prop == null || !prop.CanWrite) return;
             var converted = Convert.ChangeType(value, prop.PropertyType);
-            prop.SetValue(save, converted);
+            prop.SetValue(target, converted);
         }
         catch { /* mismo criterio defensivo que ReadIntProperty: si esta generación no tiene
                    el campo o el tipo no convierte limpio, no rompemos la exportación entera

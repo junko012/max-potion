@@ -25,8 +25,10 @@ public static class BagWriteOps
     {
         if (changes.All(c => c.Quantities.Count == 0)) return Array.Empty<int>();
 
-        // Copias independientes de los bolsillos: el save no se toca hasta asignar Inventory.
-        var inventory = save.Inventory.ToArray();
+        // PKHeX 26: Inventory devuelve una bolsa NUEVA cargada del save en cada acceso. Se edita esa
+        // misma instancia y se vuelca con CopyTo; el save no se toca hasta entonces.
+        var bag = save.Inventory;
+        var inventory = bag.Pouches;
         var targets = changes.Select(c => (Change: c, Pouch: FindPouch(inventory, c.Type, c.IsAlternateStorage)))
             .ToList();
         var missing = targets.Where(t => t.Pouch == null).SelectMany(t => t.Change.Quantities.Keys).ToList();
@@ -45,10 +47,10 @@ public static class BagWriteOps
             .Distinct().ToList();
         if (noRoom.Count > 0) return noRoom;
 
-        save.Inventory = inventory;
+        bag.CopyTo(save);
 
-        // Se relee del save: lo que no coincida con lo pedido se informa, nunca se pierde en silencio.
-        var written = save.Inventory.ToArray();
+        // Se relee del save (bolsa nueva): lo que no coincida con lo pedido se informa, nunca se pierde en silencio.
+        var written = save.Inventory.Pouches;
         return changes.SelectMany(c =>
             {
                 var pouch = FindPouch(written, c.Type, c.IsAlternateStorage)!;
@@ -113,7 +115,7 @@ public static class BagWriteOps
     /// <summary>Mismo criterio de elección que <see cref="ItemInventoryService"/> al leer: el almacén
     /// aparte es un único bolsillo físico; en la mochila, si la categoría no tiene bolsillo propio se usa
     /// el genérico <see cref="InventoryType.Items"/>.</summary>
-    internal static InventoryPouch? FindPouch(InventoryPouch[] inventory, InventoryType type, bool isAlternateStorage) =>
+    internal static InventoryPouch? FindPouch(IReadOnlyList<InventoryPouch> inventory, InventoryType type, bool isAlternateStorage) =>
         isAlternateStorage
             ? inventory.FirstOrDefault(p => p.Type is InventoryType.PCItems or InventoryType.FreeSpace)
             : inventory.FirstOrDefault(p => p.Type == type)

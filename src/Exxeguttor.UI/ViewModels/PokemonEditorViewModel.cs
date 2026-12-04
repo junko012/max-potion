@@ -234,8 +234,8 @@ public class PokemonEditorViewModel : INotifyPropertyChanged
 
             // Etapa 4.6.2: recálculo de legalidad en vivo — solo para los campos que
             // EditSessionService.AnalyzeLegality efectivamente sabe aplicar a un preview
-            // (ver LegalityRelevantFields). Cualquier otro campo (Ribbons, Special, etc.)
-            // sigue quedando afuera de la correlación de legalidad, igual que antes.
+            // (ver LegalityRelevantFields). Entran también las cintas (OnRibbonToggled programa el recálculo
+            // aparte, porque su edición no pasa por Set<T>) y los campos del tab Special.
             // La solución de la búsqueda de semilla fija IVs/Naturaleza/Habilidad/Género/PID a la vez:
             // si el usuario vuelve a tocar cualquiera de ellos a mano, la solución ya no corresponde
             // y se descarta (si no, al exportar pisaría su edición). Aplicar una solución actualiza
@@ -3165,6 +3165,8 @@ public class PokemonEditorViewModel : INotifyPropertyChanged
 
         if (_isLoading || _currentSlotKey is not { } key) return;
         _editSession.RecordEdit(key, "Ribbon:" + ribbonKey, value);
+        // La legalidad en vivo también depende de las cintas (p. ej. Mundial en un Pokémon sin evento).
+        ScheduleLegalityRecalc(key);
     }
 
     /// <summary>Reaplica cintas editadas previamente en esta sesión para este slot (ver

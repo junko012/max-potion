@@ -7,8 +7,8 @@ using Xunit;
 namespace Exxeguttor.Tests;
 
 // Crear Pokémon en Legends: Z-A: especies del Pokédex de Kalos que antes salían con alertas de
-// ilegalidad (ver CHANGELOG / SpeciesGameAvailability) y el caso Zygarde, que solo es legal en la
-// forma 2 (jefe de misión) y por eso BuildPokemon prueba otras formas si la forma 0 no tiene origen.
+// ilegalidad (ver CHANGELOG / SpeciesGameAvailability) y el caso Zygarde. Con PKHeX.Core 25.x solo era
+// legal en la forma 2 (jefe de misión); con 26.x las formas 0 a 3 son legales en Z-A.
 public class ZaCreationLegalityTests
 {
     private static PokemonService ServiceFor(SaveFile save)
@@ -42,11 +42,25 @@ public class ZaCreationLegalityTests
     }
 
     [Fact]
-    public void Zygarde_ForzaLaFormaConOrigenLegal()
+    public void Zygarde_SaleLegalEnFormaBase()
     {
+        // PKHeX 26 acepta Zygarde en forma 0 (50%) en Z-A, así que ya no hace falta forzar la forma 2.
         var pk = Build(718);
-        Assert.Equal(2, pk.Form);
+        Assert.Equal(0, pk.Form);
         Assert.True(new LegalityAnalysis(pk).Valid);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void Zygarde_CadaFormaOfrecidaSaleLegal(int form)
+    {
+        var save = BlankSaveFile.Get(GameVersion.ZA, "TEST", LanguageID.English);
+        var pk = ServiceFor(save).BuildPokemon(718, (byte)form);
+        Assert.Equal(form, pk.Form);
+        Assert.True(new LegalityAnalysis(pk).Valid, $"Zygarde forma {form} sale ilegal en Z-A");
     }
 
     [Theory]
@@ -65,14 +79,14 @@ public class ZaCreationLegalityTests
     [Fact]
     public void ComboForma_Zygarde_SoloOfreceFormasLegalesParaZA()
     {
-        // Creado en Z-A es la forma 2 (jefe de misión); las formas Aura Break (0 y 1) dejarían un
-        // Pokémon con EncInvalid sin remedio, así que no se ofrecen. La 3 (Poder Construcción 50%) sí.
+        // PKHeX 26: las formas 0 a 3 son legales en Z-A. Las formas 4 y 5 (Completo y Mega) no se ofrecen.
         var pk = Build(718);
         var forms = PokemonService.GetSelectableForms(pk, GameInfo.GetStrings("en"));
         Assert.NotNull(forms);
         var idx = forms!.Select(f => (int)f.Index).ToList();
-        Assert.True(!idx.Contains(0) && !idx.Contains(1), "Zygarde: el combo ofrece formas Aura Break en Z-A");
+        Assert.True(idx.Contains(0) && idx.Contains(1), "Zygarde: faltan las formas Aura Break");
         Assert.True(idx.Contains(2) && idx.Contains(3), "Zygarde: faltan las formas Poder Construcción");
+        Assert.True(!idx.Contains(4) && !idx.Contains(5), "Zygarde: el combo ofrece formas que dejan el Pokémon ilegal en Z-A");
     }
 
     [Fact]

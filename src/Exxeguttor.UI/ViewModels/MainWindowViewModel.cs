@@ -92,7 +92,8 @@ public class MainWindowViewModel : INotifyPropertyChanged
         Tips = CreateTips();
 
         // Menú Ayuda (Acerca de / Atajos / Reportar). El portapapeles lo aporta la ventana (ClipboardSetter).
-        Help = new HelpViewModel(_loc,
+        UpdateIndicator = new UpdateIndicator(_loc);
+        Help = new HelpViewModel(_loc, UpdateIndicator,
             () => DiagnosticsService.Collect(_loc.CurrentLocale, DataLanguageService.Instance.PkhexCode,
                 _openFileName != null && Capabilities != null ? $"{Capabilities.GameName} · Gen {Capabilities.Generation}" : null),
             () => IsTipsVisible = true,
@@ -1715,6 +1716,9 @@ public class MainWindowViewModel : INotifyPropertyChanged
 
     /// <summary>Menú Ayuda: modales Acerca de / Atajos / Reportar.</summary>
     public HelpViewModel Help { get; }
+
+    /// <summary>Semáforo de versión nueva de la barra superior (verde = última versión, ámbar = hay una más nueva).</summary>
+    public UpdateIndicator UpdateIndicator { get; }
 
     /// <summary>La ventana lo asigna al abrirse: copia texto al portapapeles del sistema.</summary>
     public Func<string, Task>? ClipboardSetter { get; set; }

@@ -85,8 +85,8 @@ public class RegionalFormCreationTests
     [InlineData(GameVersion.SW, 52, 2, true)]    // ...sí en Espada/Escudo
     [InlineData(GameVersion.SW, 157, 1, false)]  // Typhlosion de Hisui NO está en Espada/Escudo
     [InlineData(GameVersion.PLA, 157, 1, true)]  // ...sí en Leyendas: Arceus
-    [InlineData(GameVersion.ZA, 618, 1, false)]  // Stunfisk de Galar: sin encuentro legal en Z-A
-    [InlineData(GameVersion.ZA, 713, 1, false)]  // Avalugg de Hisui: idem
+    [InlineData(GameVersion.ZA, 618, 1, true)]   // Stunfisk de Galar: con PKHeX 26 sale legal en Z-A
+    [InlineData(GameVersion.ZA, 713, 1, true)]   // Avalugg de Hisui: idem
     [InlineData(GameVersion.SW, 618, 1, true)]   // ...pero Stunfisk de Galar sí en Espada/Escudo
     [InlineData(GameVersion.PLA, 713, 1, true)]  // ...y Avalugg de Hisui en Leyendas: Arceus
     public void Catalogo_DisponibilidadDependeDelJuegoDelSave(GameVersion version, int species, int form, bool esperada)
