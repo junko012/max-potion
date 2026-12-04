@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Exxeguttor.App</RootNamespace>
@@ -13,7 +13,7 @@
        edición de Gen 9 (SV) completo. Mismo net9.0, no requirió tocar TargetFramework.
        Ver context.md para el análisis del changelog antes de este bump. -->
   <ItemGroup>
-    <PackageReference Include="PKHeX.Core" Version="25.11.7" />
+    <PackageReference Include="PKHeX.Core" Version="26.10.18" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.5" />
   </ItemGroup>
 

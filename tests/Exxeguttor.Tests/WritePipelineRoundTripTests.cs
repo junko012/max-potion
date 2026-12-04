@@ -106,8 +106,8 @@ public class WritePipelineRoundTripTests
     public void MutarMochila_SeReflejaInmediatamente()
     {
         var save = BlankSaveFile.Get(GameVersion.D, "TEST", LanguageID.English);
-        var inventory = save.Inventory.ToArray();
-        var itemsPouch = inventory.First(p => p.Type == InventoryType.Items);
+        var bag = save.Inventory;
+        var itemsPouch = bag.Pouches.First(p => p.Type == InventoryType.Items);
         var originalLength = itemsPouch.Items.Length;
 
         var items = itemsPouch.Items;
@@ -116,13 +116,13 @@ public class WritePipelineRoundTripTests
             targetSlot = Array.FindIndex(items, i => i.Count == 0);         // primer slot libre
 
         Assert.True(targetSlot >= 0, "No debería quedarse sin slots libres en un pouch recién creado.");
-        items[targetSlot] = new InventoryItem { Index = 1, Count = 5 };
-        itemsPouch.Items = items;
+        items[targetSlot].Index = 1;   // se modifica la ranura existente (cada generación usa su subtipo)
+        items[targetSlot].Count = 5;
 
-        save.Inventory = inventory;
+        bag.CopyTo(save);
         Assert.Equal(originalLength, itemsPouch.Items.Length); // el pouch nunca cambia de tamaño
 
-        var reloadedPouch = save.Inventory.First(p => p.Type == InventoryType.Items);
+        var reloadedPouch = save.Inventory.Pouches.First(p => p.Type == InventoryType.Items);
         var found = reloadedPouch.Items.FirstOrDefault(i => i.Index == 1 && i.Count > 0);
 
         Assert.NotNull(found);

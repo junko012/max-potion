@@ -76,7 +76,7 @@ public class InventoryApiDiagnosticTests
             try
             {
                 var save = BlankSaveFile.Get(version, "TEST", LanguageID.English);
-                var inv = save.Inventory;
+                var inv = save.Inventory.Pouches;
                 // .Count() (extensión LINQ) en vez de .Count/.Length — no sabemos todavía si
                 // Inventory/Items son array, List<T> o IReadOnlyList<T> exacto, y LINQ
                 // funciona igual para los tres sin arriesgar un error de compilación acá.
@@ -115,7 +115,7 @@ public class InventoryApiDiagnosticTests
         void DumpPouch(SaveFile save, InventoryType type, string label)
         {
             sb.AppendLine($"── {label}: pouch {type} ──");
-            var pouch = save.Inventory.FirstOrDefault(p => p.Type == type);
+            var pouch = save.Inventory.Pouches.FirstOrDefault(p => p.Type == type);
             if (pouch == null) { sb.AppendLine("  (no existe este pouch en este save)"); sb.AppendLine(); return; }
 
             var all = pouch.GetAllItems().ToArray();

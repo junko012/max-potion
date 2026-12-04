@@ -3,6 +3,19 @@
 Format: [SemVer](https://semver.org/). The database has its own changelog in
 [max-potion-database](https://github.com/junko012/max-potion-database).
 
+## [Unreleased]
+
+### Changed
+- Now runs on .NET 10 (still bundled; nothing to install).
+- macOS 14 or newer is required.
+- Updated the save engine to PKHeX.Core 26.10.18.
+- Legends: Z-A: Mewtwo, Espeon, Umbreon, Pupitar, Hoopa, Volcanion and Zygarde (50% and 10% forms), plus Galarian Stunfisk and Hisuian Avalugg, Sliggoo and Goodra, can now be created (they are legal in the new PKHeX).
+
+- Uses database schema 2 (data version 2026.12.0, rebuilt from PKHeX.Core 26.10.18): which species and forms are offered when creating a Pokémon now follows the new engine. Apps of the 1.0.x line keep using schema 1.
+
+### Fixed
+- The legality panel and the review window now react to ribbons you tick or untick (before, a ribbon that made a Pokémon illegal was only flagged after exporting and reopening the save).
+
 ## [1.0.3]
 
 ### Fixed

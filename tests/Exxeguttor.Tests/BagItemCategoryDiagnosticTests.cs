@@ -31,7 +31,7 @@ public class BagItemCategoryDiagnosticTests
         {
             var save = BlankSaveFile.Get(version, "TEST", LanguageID.English);
             sb.AppendLine($"── {label} ──");
-            sb.AppendLine($"  Pouches: {string.Join(", ", save.Inventory.Select(p => p.Type))}");
+            sb.AppendLine($"  Pouches: {string.Join(", ", save.Inventory.Pouches.Select(p => p.Type))}");
 
             // Para cada itemId de 1 a 400 (cubre bolas, objetos comunes, MTs y bastante más),
             // listar en qué pouch(es) CanContain da true, y el nombre que le pone pokemon.db
@@ -41,7 +41,7 @@ public class BagItemCategoryDiagnosticTests
             // el volumen real depende de cuántos ítems soporte cada juego.
             for (int itemId = 1; itemId <= 400; itemId++)
             {
-                var matchingPouches = save.Inventory
+                var matchingPouches = save.Inventory.Pouches
                     .Where(p => SafeCanContain(p, itemId))
                     .Select(p => p.Type.ToString())
                     .ToList();

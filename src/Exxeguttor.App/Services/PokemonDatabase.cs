@@ -206,7 +206,7 @@ public sealed class PokemonDatabase : IDisposable
             "pokemon-database", "database", dbName);
         if (File.Exists(candidate)) return candidate;
 
-        // 4. Desarrollo — subir desde bin/Debug/net9.0/ hasta la raíz del repo
+        // 4. Desarrollo — subir desde bin/Debug/net10.0/ hasta la raíz del repo
         var dir = new DirectoryInfo(exeDir);
         for (int i = 0; i < 10 && dir != null; i++, dir = dir.Parent)
         {

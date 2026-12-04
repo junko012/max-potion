@@ -33,9 +33,11 @@ public class BaseFormCreationTests
     }
 
     [Fact]
-    public void ZA_oculta_Zygarde_base_y_ofrece_su_unica_forma()
+    public void ZA_ofrece_Zygarde()
     {
-        Assert.Contains(718, CreatableSpecies.HiddenIn(GameVersion.ZA));
-        Assert.Contains((718, (byte)2), AlternateFormCatalog.AvailableIn(GameVersion.ZA));
+        // Con PKHeX 26 (base de datos schema 2) Zygarde sale legal en sus formas 0 a 3, así que ya no se
+        // oculta ni necesita una tarjeta propia para la forma 2 (el combo Forma llega a todas).
+        Assert.DoesNotContain(718, CreatableSpecies.HiddenIn(GameVersion.ZA));
+        Assert.DoesNotContain((718, (byte)2), AlternateFormCatalog.AvailableIn(GameVersion.ZA));
     }
 }

@@ -63,16 +63,18 @@ public class ItemInventoryService
         var result = new List<BagPouchInfo>();
         if (save == null) return result;
 
+        // PKHeX 26: cada acceso a Inventory parsea una bolsa nueva; se lee una sola vez.
+        var pouches = save.Inventory.Pouches;
         InventoryPouch? alternatePouch = null;
         if (useAlternateStorage)
         {
-            alternatePouch = save.Inventory.FirstOrDefault(p => IsAlternateStorage(p.Type));
+            alternatePouch = pouches.FirstOrDefault(p => IsAlternateStorage(p.Type));
             if (alternatePouch == null) return result; // esta generación no tiene almacén aparte
         }
 
         var gameId = PokemonService.MapVersionToGameId(save.Version);
         var rows = PokemonDatabase.Instance.GetItemPouchRows(gameId);
-        var fallbackPouch = save.Inventory.FirstOrDefault(p => p.Type == InventoryType.Items);
+        var fallbackPouch = pouches.FirstOrDefault(p => p.Type == InventoryType.Items);
 
         foreach (var group in rows.Where(r => r.UserPouchCategory != null).GroupBy(r => r.UserPouchCategory))
         {
@@ -80,7 +82,7 @@ public class ItemInventoryService
 
             var realPouch = useAlternateStorage
                 ? alternatePouch
-                : save.Inventory.FirstOrDefault(p => p.Type == type) ?? fallbackPouch;
+                : pouches.FirstOrDefault(p => p.Type == type) ?? fallbackPouch;
             if (realPouch == null) continue; // defensivo — no debería pasar en ninguno de los dos casos
 
             // RawItemId (no ItemId) — ver comentario de clase, punto 4.
@@ -104,10 +106,11 @@ public class ItemInventoryService
         var result = new List<BagItemInfo>();
         if (save == null) return result;
 
+        var pouches = save.Inventory.Pouches;
         var realPouch = useAlternateStorage
-            ? save.Inventory.FirstOrDefault(p => IsAlternateStorage(p.Type))
-            : save.Inventory.FirstOrDefault(p => p.Type == type)
-                ?? save.Inventory.FirstOrDefault(p => p.Type == InventoryType.Items);
+            ? pouches.FirstOrDefault(p => IsAlternateStorage(p.Type))
+            : pouches.FirstOrDefault(p => p.Type == type)
+                ?? pouches.FirstOrDefault(p => p.Type == InventoryType.Items);
         if (realPouch == null) return result;
 
         var gameId = PokemonService.MapVersionToGameId(save.Version);

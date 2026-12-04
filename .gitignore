@@ -1,5 +1,5 @@
 ## ---------------------------------------------------------------------
-## .gitignore para Max Potion (.NET 9.0 + Avalonia UI + PKHeX.Core)
+## .gitignore para Max Potion (.NET 10.0 + Avalonia UI + PKHeX.Core)
 ## ---------------------------------------------------------------------
 
 ## Carpetas de build / compilación (se regeneran solas con dotnet build)

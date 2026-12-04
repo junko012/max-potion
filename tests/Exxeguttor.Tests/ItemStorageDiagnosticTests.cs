@@ -28,9 +28,9 @@ public class ItemStorageDiagnosticTests
             var save = BlankSaveFile.Get(version, "TEST", LanguageID.English);
             sb.AppendLine($"── {label} ──");
 
-            foreach (var pouch in save.Inventory)
+            foreach (var pouch in save.Inventory.Pouches)
             {
-                sb.AppendLine($"  Pouch {pouch.Type}: Info tipo real = {pouch.Info.GetType().Name}");
+                sb.AppendLine($"  Pouch {pouch.Type}: tipo real = {pouch.GetType().Name}");
             }
             sb.AppendLine();
 
@@ -38,21 +38,17 @@ public class ItemStorageDiagnosticTests
             // (algunos que sabemos que deberían ser Balls, algunos que deberían ser Items
             // comunes, y el caso que salió mal: itemId=54 "old-gateau" en el pouch Items).
             int[] sample = { 1, 3, 4, 7, 17, 54, 191, 305 };
-            foreach (var pouch in save.Inventory)
+            foreach (var pouch in save.Inventory.Pouches)
             {
                 foreach (var itemId in sample)
                 {
                     bool canContain;
                     try { canContain = pouch.CanContain((ushort)itemId); } catch { canContain = false; }
 
-                    bool isLegal;
-                    string isLegalErr = "";
-                    try { isLegal = pouch.Info.IsLegal(pouch.Type, itemId, 0); }
-                    catch (Exception ex) { isLegal = false; isLegalErr = $" [IsLegal tiró: {ex.GetType().Name}: {ex.Message}]"; }
-
+                    // PKHeX 26: InventoryPouch.Info ya no es accesible; solo se informa CanContain.
                     var dbName = PokemonDatabase.Instance.GetItem(itemId)?.Name ?? "?";
-                    if (canContain || isLegal)
-                        sb.AppendLine($"  {pouch.Type,-10} item={itemId,-4} \"{dbName}\"  CanContain={canContain}  IsLegal={isLegal}{isLegalErr}");
+                    if (canContain)
+                        sb.AppendLine($"  {pouch.Type,-10} item={itemId,-4} \"{dbName}\"  CanContain={canContain}");
                 }
             }
             sb.AppendLine();

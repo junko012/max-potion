@@ -8,10 +8,9 @@ namespace Exxeguttor.Tests;
 // Barrido de "Crear Pokémon": para cada juego, crea TODAS las especies que ofrece el selector
 // (CreatableSpecies.HiddenInCreationPicker) con BuildPokemon y comprueba que salgan del formato del
 // save (si no, SetBoxSlot lanza "PKM Format needs to be PA9") y legales según PKHeX.
-// Los casos que PKHeX 25.11.07 no puede validar (Z-A: Mewtwo, Hoopa, Volcanion, Espeon, Umbreon,
-// Pupitar y las formas de Hisui de Sliggoo/Goodra) NO se ofrecen en el selector (ver
-// CreatableSpecies.ZaUnlegalizable y RegionalFormCatalog.NotObtainable), así que cualquier ilegal
-// que aparezca acá es una regresión nueva. También se barren las formas regionales ofrecidas.
+// Con PKHeX 26 ya no hay casos conocidos que no se puedan validar (con la 25.11.07 eran Mewtwo, Hoopa,
+// Volcanion, Espeon, Umbreon, Pupitar y algunas formas de Hisui en Z-A), así que cualquier ilegal que
+// aparezca acá es una regresión nueva. También se barren las formas regionales ofrecidas.
 public class CreationLegalitySweepTests
 {
     public static IEnumerable<object[]> Games() =>
@@ -86,14 +85,19 @@ public class CreationLegalitySweepTests
     }
 
     [Fact]
-    public void ZA_NoOfreceLosCasosQuePKHeXNoPuedeValidar()
+    public void ZA_OfreceLosCasosQueAntesNoSeValidaban()
     {
+        // Con PKHeX 25.11.07 estas especies y formas salían ilegales y se ocultaban; con la 26 son legales.
+        // Los barridos de arriba ya comprueban que cada una ofrecida salga legal.
         var save = BlankSaveFile.Get(GameVersion.ZA, "TEST", LanguageID.English);
         var hidden = CreatableSpecies.HiddenInCreationPicker(save);
-        foreach (var species in new[] { 150, 196, 197, 247, 720, 721 })
-            Assert.Contains(species, hidden);
+        foreach (var species in new[] { 150, 196, 197, 247, 718, 720, 721 })
+            Assert.DoesNotContain(species, hidden);
         var forms = RegionalFormCatalog.AvailableIn(save);
-        Assert.DoesNotContain(forms, f => f.Species is 705 or 706 && f.Form == 1);
+        Assert.Contains(forms, f => f.Species == 705 && f.Form == 1);
+        Assert.Contains(forms, f => f.Species == 706 && f.Form == 1);
+        Assert.Contains(forms, f => f.Species == 618 && f.Form == 1);
+        Assert.Contains(forms, f => f.Species == 713 && f.Form == 1);
     }
 
     // El combo "Forma" del editor nunca debe ofrecer una forma que deje ilegal al Pokémon recién creado.

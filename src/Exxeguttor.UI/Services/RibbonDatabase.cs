@@ -168,7 +168,7 @@ public static class RibbonDatabase
     {
         try
         {
-            if (GameInfo.Strings.Ribbons.GetNameSafe(def.Index.GetPropertyName(), out var name)
+            if (GameInfo.Strings.Ribbons.GetNameSafe(def.Index.PropertyName, out var name)
                 && !string.IsNullOrWhiteSpace(name))
                 return name;
         }

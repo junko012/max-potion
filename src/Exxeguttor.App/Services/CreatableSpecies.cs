@@ -63,25 +63,21 @@ public static class CreatableSpecies
         return hidden;
     }
 
-    /// <summary>Especies de Z-A que existen en su tabla personal pero que PKHeX 25.11.07 no puede
-    /// validar como legales con ninguna construcción (investigado una por una):
-    /// - Mewtwo (150), Hoopa (720), Volcanion (721): sin encuentro propio de Z-A, solo llegan
-    ///   como PA9 de origen no-Z-A, y PKHeX marca TransferBad a todo PA9 así.
-    /// - Espeon (196), Umbreon (197), Pupitar (247): salen de Eevee/Larvitar de Z-A, pero PKHeX
-    ///   descarta de la cadena de evolución a la pre-evolución cuya habilidad (mismo índice) no
-    ///   coincide (EvolutionUtil.Discard) y queda EncounterInvalid.
-    /// Revisar al actualizar PKHeX; el test CreationLegalitySweepTests avisa si alguna pasa a legal.</summary>
-    internal static readonly int[] ZaUnlegalizable = [150, 196, 197, 247, 720, 721];
+    /// <summary>Especies de Z-A que PKHeX 26 deja crear legales aunque su tabla personal no las marque
+    /// como presentes (hoy, Zygarde: el jefe de misión y las formas Poder Construcción). Sin esta
+    /// excepción la regla de la tabla personal las ocultaba. Con PKHeX 25.11.07 no era así y existía
+    /// una lista de especies "no validables" (Mewtwo, Espeon, Umbreon, Pupitar, Hoopa, Volcanion),
+    /// que se retiró porque todas salen legales con la 26.</summary>
+    internal static readonly int[] ZaLegalOutsidePersonalTable = [718];
 
     /// <summary>Lo que oculta el selector de "Crear Pokémon" para este save: <see cref="HiddenForCreation"/>
-    /// más las especies que existen en el juego pero que PKHeX no puede validar como legales
-    /// (hoy, solo en Z-A: <see cref="ZaUnlegalizable"/>). El Pokédex NO usa esta lista — esas especies
-    /// sí existen en el juego y siguen siendo entradas del álbum.</summary>
+    /// salvo las especies de Z-A que PKHeX sí valida (<see cref="ZaLegalOutsidePersonalTable"/>). El
+    /// Pokédex NO usa esta lista.</summary>
     public static IReadOnlySet<int> HiddenInCreationPicker(SaveFile save)
     {
         var hidden = new HashSet<int>(HiddenForCreation(save));
         if (save.Version == GameVersion.ZA)
-            hidden.UnionWith(ZaUnlegalizable);
+            hidden.ExceptWith(ZaLegalOutsidePersonalTable);
         return hidden;
     }
 

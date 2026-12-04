@@ -16,7 +16,7 @@ public class BagWriteTests
     private static SaveFile Blank(GameVersion version) => BlankSaveFile.Get(version, "TEST", LanguageID.English);
 
     private static int Total(SaveFile save, InventoryType type, bool alternate, int itemId) =>
-        BagWriteOps.FindPouch(save.Inventory.ToArray(), type, alternate)!
+        BagWriteOps.FindPouch(save.Inventory.Pouches, type, alternate)!
             .Items.Where(i => i.Index == itemId).Sum(i => i.Count);
 
     private static Dictionary<int, int> One(int itemId, int quantity) => new() { [itemId] = quantity };
@@ -24,7 +24,7 @@ public class BagWriteTests
     /// <summary>Categoría de la Mochila → objetos que la pantalla ofrece en ese bolsillo.</summary>
     private static IEnumerable<(InventoryType Type, List<int> Ids)> Offered(SaveFile save, bool alternate)
     {
-        var inventory = save.Inventory.ToArray();
+        var inventory = save.Inventory.Pouches;
         var rows = PokemonDatabase.Instance.GetItemPouchRows(PokemonService.MapVersionToGameId(save.Version));
         foreach (var group in rows.Where(r => r.UserPouchCategory != null).GroupBy(r => r.UserPouchCategory!))
         {
@@ -64,7 +64,7 @@ public class BagWriteTests
     {
         var tested = 0;
         var failures = new List<string>();
-        var hasAlternate = Blank(version).Inventory.Any(p => p.Type is InventoryType.PCItems or InventoryType.FreeSpace);
+        var hasAlternate = Blank(version).Inventory.Pouches.Any(p => p.Type is InventoryType.PCItems or InventoryType.FreeSpace);
 
         foreach (var alternate in hasAlternate ? new[] { false, true } : new[] { false })
         {
@@ -132,7 +132,7 @@ public class BagWriteTests
         BagWriteOps.Apply(save, type, false, ids.Take(3).ToDictionary(id => id, _ => 2));
         BagWriteOps.Apply(save, type, false, One(ids[1], 0));
 
-        var items = save.Inventory.First(p => p.Type == InventoryType.Items).Items;
+        var items = save.Inventory.Pouches.First(p => p.Type == InventoryType.Items).Items;
         Assert.Equal(new[] { ids[0], ids[2], 0 }, items.Take(3).Select(i => i.Index).ToArray());
     }
 
@@ -142,7 +142,7 @@ public class BagWriteTests
         var save = Blank(GameVersion.RD); // Gen 1: un solo bolsillo de 20 ranuras
         var ids = Offered(save, false).SelectMany(o => o.Ids).Distinct().ToList(); // todas caen en ese bolsillo
         const InventoryType type = InventoryType.Items;
-        var size = save.Inventory.First(p => p.Type == type).Items.Length;
+        var size = save.Inventory.Pouches.First(p => p.Type == type).Items.Length;
         var wanted = ids.Take(size + 3).ToDictionary(id => id, _ => 1);
         Assert.Equal(size + 3, wanted.Count);
 
@@ -157,7 +157,7 @@ public class BagWriteTests
     {
         var save = Blank(GameVersion.RD); // dos categorías sobre el mismo bolsillo de 20 ranuras
         var ids = Offered(save, false).SelectMany(o => o.Ids).Distinct().ToList();
-        var size = save.Inventory.First(p => p.Type == InventoryType.Items).Items.Length;
+        var size = save.Inventory.Pouches.First(p => p.Type == InventoryType.Items).Items.Length;
         Assert.Empty(BagWriteOps.Apply(save, InventoryType.Items, false, ids.Take(size).ToDictionary(id => id, _ => 1)));
 
         var notSaved = BagWriteOps.Apply(save, new[]
@@ -178,7 +178,7 @@ public class BagWriteTests
     {
         var save = Blank(version);
         const int unknown = 60000;
-        var pouch = save.Inventory.First(p => p.Type == InventoryType.Items);
+        var pouch = save.Inventory.Pouches.First(p => p.Type == InventoryType.Items);
 
         Assert.False(BagWriteOps.CanStore(pouch, unknown));
         Assert.Equal(new[] { unknown }, BagWriteOps.Apply(save, InventoryType.Items, false, One(unknown, 1)).ToArray());
@@ -191,14 +191,14 @@ public class BagWriteTests
         var (type, ids) = Offered(save, false).First(o => o.Type == InventoryType.Items);
         BagWriteOps.Apply(save, type, false, One(ids[0], 1));
 
-        var inventory = save.Inventory.ToArray();
-        var item = (InventoryItem9)inventory.First(p => p.Type == type).Items.First(i => i.Index == ids[0]);
+        var bag = save.Inventory;
+        var item = (InventoryItem9)bag.Pouches.First(p => p.Type == type).Items.First(i => i.Index == ids[0]);
         item.IsFavorite = true;
-        save.Inventory = inventory;
+        bag.CopyTo(save);
 
         BagWriteOps.Apply(save, type, false, One(ids[0], 7));
 
-        var after = (InventoryItem9)save.Inventory.First(p => p.Type == type).Items.First(i => i.Index == ids[0]);
+        var after = (InventoryItem9)save.Inventory.Pouches.First(p => p.Type == type).Items.First(i => i.Index == ids[0]);
         Assert.Equal(7, after.Count);
         Assert.True(after.IsFavorite);
     }
@@ -209,8 +209,8 @@ public class BagWriteTests
     public void BolsilloSinSaveEnBlanco_AltaCambioYBaja(bool gameCube)
     {
         InventoryPouch pouch = gameCube
-            ? new InventoryPouch3GC(InventoryType.Items, ItemStorage3Colo.Instance, 999, 0, 10)
-            : new InventoryPouch8a(InventoryType.Items, ItemStorage8LA.Instance, 999, 10);
+            ? new InventoryPouch3GC(0, 10, 999, ItemStorage3Colo.Instance, InventoryType.Items)
+            : new InventoryPouch8a(10, 999, ItemStorage8LA.Instance, InventoryType.Items);
         pouch.GetPouch(new byte[10 * 4]);
 
         BagWriteOps.ApplyToPouch(pouch, new Dictionary<int, int> { [17] = 3, [18] = 4 });

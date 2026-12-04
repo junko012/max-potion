@@ -1,0 +1,1566 @@
+  Determining projects to restore...
+/home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/src/Exxeguttor.App/Exxeguttor.App.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q [/home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/exxeguttor.sln]
+/home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/Exxeguttor.Tests.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q [/home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/exxeguttor.sln]
+/home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/src/Exxeguttor.UI/Exxeguttor.UI.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q [/home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/exxeguttor.sln]
+/home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/src/Exxeguttor.UI/Exxeguttor.UI.csproj : warning NU1903: Package 'Tmds.DBus.Protocol' 0.21.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-xrw6-gwf8-vvr9 [/home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/exxeguttor.sln]
+  All projects are up-to-date for restore.
+/home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/Exxeguttor.Tests.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+/home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/src/Exxeguttor.App/Exxeguttor.App.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+  Exxeguttor.App -> /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/src/Exxeguttor.App/bin/Debug/net10.0/Exxeguttor.App.dll
+  Exxeguttor.Tests -> /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/bin/Debug/net10.0/Exxeguttor.Tests.dll
+Test run for /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/bin/Debug/net10.0/Exxeguttor.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed Exxeguttor.Tests.InventoryApiDiagnosticTests.DiagnosticarApiInventory [48 ms]
+  Error Message:
+   ── InventoryPouch (instancia) ──
+  CanContain(UInt16 itemID) -> Boolean
+  ClearCount0() -> Void
+  Equals(Object obj) -> Boolean
+  FindIndexFirstEmptySlot() -> Int32
+  GetAllItems() -> ReadOnlySpan`1
+  GetEmpty(Int32 itemID, Int32 count) -> InventoryItem
+  GetHashCode() -> Int32
+  GetPouch(ReadOnlySpan`1 data) -> Void
+  GetType() -> Type
+  GiveAllItems(PlayerBag bag, Int32 count) -> Void
+  GiveAllItems(PlayerBag bag, ReadOnlySpan`1 newItems, Int32 count) -> Void
+  GiveItem(PlayerBag bag, UInt16 itemID, Int32 count) -> Int32
+  HasItem(UInt16 itemID) -> Boolean
+  ModifyAllCount(Int32 value, Func`2 modifyCriteria) -> Void
+  ModifyAllCount(Int32 value, Func`3 modifyCriteria) -> Void
+  ModifyAllCount(Int32 value) -> Void
+  ModifyAllCount(PlayerBag bag, Int32 count) -> Void
+  RemoveAll() -> Void
+  RemoveAll(Func`2 deleteCriteria) -> Void
+  RemoveAll(Func`3 deleteCriteria) -> Void
+  Sanitize(Int32 maxItemID, Boolean HaX) -> Void
+  SetPouch(Span`1 data) -> Void
+  SortBy(Func`2 selector) -> Void
+  SortByCount(Boolean reverse) -> Void
+  SortByEmpty() -> Void
+  SortByIndex(Boolean reverse) -> Void
+  SortByName(String[] names, Boolean reverse) -> Void
+  ToString() -> String
+
+── InventoryItem (instancia) ──
+  <Clone>$() -> InventoryItem
+  Clear() -> Void
+  Equals(InventoryItem other) -> Boolean
+  Equals(Object obj) -> Boolean
+  GetHashCode() -> Int32
+  GetType() -> Type
+  MergeOverwrite(T other) -> Void
+  SetNewDetails(Int32 count) -> Void
+  ToString() -> String
+
+── InventoryPouch: campos públicos ──
+  Int32 Count
+  Boolean IsCramped
+  InventoryItem[] Items
+  field InventoryType Type
+  field Int32 MaxCount
+
+── Inventory: Gen1 — Rojo (RD) ──
+  Inventory.Count() = 2, tipo colección = InventoryPouchGB[]
+  Type=Items        MaxCount=99     Items.Count()=20 Items[]tipo=InventoryItem[]
+  Type=PCItems      MaxCount=99     Items.Count()=50 Items[]tipo=InventoryItem[]
+
+── Inventory: Gen2 — Oro (GD) ──
+  Inventory.Count() = 5, tipo colección = InventoryPouchGB[]
+  Type=TMHMs        MaxCount=99     Items.Count()=57 Items[]tipo=InventoryItem[]
+  Type=Items        MaxCount=99     Items.Count()=20 Items[]tipo=InventoryItem[]
+  Type=KeyItems     MaxCount=99     Items.Count()=26 Items[]tipo=InventoryItem[]
+  Type=Balls        MaxCount=99     Items.Count()=12 Items[]tipo=InventoryItem[]
+  Type=PCItems      MaxCount=99     Items.Count()=50 Items[]tipo=InventoryItem[]
+
+── Inventory: Gen3 — Esmeralda (E) ──
+  Inventory.Count() = 6, tipo colección = InventoryPouch3[]
+  Type=Items        MaxCount=99     Items.Count()=30 Items[]tipo=InventoryItem[]
+  Type=KeyItems     MaxCount=1      Items.Count()=30 Items[]tipo=InventoryItem[]
+  Type=Balls        MaxCount=99     Items.Count()=16 Items[]tipo=InventoryItem[]
+  Type=TMHMs        MaxCount=99     Items.Count()=64 Items[]tipo=InventoryItem[]
+  Type=Berries      MaxCount=999    Items.Count()=46 Items[]tipo=InventoryItem[]
+  Type=PCItems      MaxCount=999    Items.Count()=50 Items[]tipo=InventoryItem[]
+
+── Inventory: Gen4 — Diamante (D) ──
+  Inventory.Count() = 8, tipo colección = InventoryPouch4[]
+  Type=Items        MaxCount=999    Items.Count()=161 Items[]tipo=InventoryItem[]
+  Type=KeyItems     MaxCount=1      Items.Count()=37 Items[]tipo=InventoryItem[]
+  Type=TMHMs        MaxCount=99     Items.Count()=100 Items[]tipo=InventoryItem[]
+  Type=MailItems    MaxCount=999    Items.Count()=12 Items[]tipo=InventoryItem[]
+  Type=Medicine     MaxCount=999    Items.Count()=38 Items[]tipo=InventoryItem[]
+  Type=Berries      MaxCount=999    Items.Count()=64 Items[]tipo=InventoryItem[]
+  Type=Balls        MaxCount=999    Items.Count()=15 Items[]tipo=InventoryItem[]
+  Type=BattleItems  MaxCount=999    Items.Count()=13 Items[]tipo=InventoryItem[]
+
+── Inventory: Gen5 — Negro (B) ──
+  Inventory.Count() = 5, tipo colección = InventoryPouch4[]
+  Type=Items        MaxCount=999    Items.Count()=261 Items[]tipo=InventoryItem[]
+  Type=KeyItems     MaxCount=1      Items.Count()=19 Items[]tipo=InventoryItem[]
+  Type=TMHMs        MaxCount=1      Items.Count()=101 Items[]tipo=InventoryItem[]
+  Type=Medicine     MaxCount=999    Items.Count()=47 Items[]tipo=InventoryItem[]
+  Type=Berries      MaxCount=999    Items.Count()=64 Items[]tipo=InventoryItem[]
+
+── Inventory: Gen6 — X (X) ──
+  Inventory.Count() = 5, tipo colección = InventoryPouch4[]
+  Type=Items        MaxCount=999    Items.Count()=289 Items[]tipo=InventoryItem[]
+  Type=KeyItems     MaxCount=1      Items.Count()=32 Items[]tipo=InventoryItem[]
+  Type=TMHMs        MaxCount=1      Items.Count()=105 Items[]tipo=InventoryItem[]
+  Type=Medicine     MaxCount=999    Items.Count()=51 Items[]tipo=InventoryItem[]
+  Type=Berries      MaxCount=999    Items.Count()=67 Items[]tipo=InventoryItem[]
+
+── Inventory: Gen7 — Sol (SN) ──
+  Inventory.Count() = 6, tipo colección = InventoryPouch7[]
+  Type=Items        MaxCount=999    Items.Count()=430 Items[]tipo=InventoryItem7[]
+  Type=Medicine     MaxCount=999    Items.Count()=64 Items[]tipo=InventoryItem7[]
+  Type=TMHMs        MaxCount=1      Items.Count()=108 Items[]tipo=InventoryItem7[]
+  Type=Berries      MaxCount=999    Items.Count()=72 Items[]tipo=InventoryItem7[]
+  Type=KeyItems     MaxCount=1      Items.Count()=184 Items[]tipo=InventoryItem7[]
+  Type=ZCrystals    MaxCount=1      Items.Count()=30 Items[]tipo=InventoryItem7[]
+
+── Inventory: Gen7b — Let's Go Pikachu (GP) ──
+  Inventory.Count() = 7, tipo colección = InventoryPouch7b[]
+  Type=Medicine     MaxCount=999    Items.Count()=60 Items[]tipo=InventoryItem7b[]
+  Type=TMHMs        MaxCount=1      Items.Count()=108 Items[]tipo=InventoryItem7b[]
+  Type=Candy        MaxCount=999    Items.Count()=200 Items[]tipo=InventoryItem7b[]
+  Type=ZCrystals    MaxCount=999    Items.Count()=150 Items[]tipo=InventoryItem7b[]
+  Type=Balls        MaxCount=999    Items.Count()=50 Items[]tipo=InventoryItem7b[]
+  Type=BattleItems  MaxCount=999    Items.Count()=150 Items[]tipo=InventoryItem7b[]
+  Type=Items        MaxCount=999    Items.Count()=150 Items[]tipo=InventoryItem7b[]
+
+── Inventory: Gen8 — Espada (SW) ──
+  Inventory.Count() = 9, tipo colección = InventoryPouch8[]
+  Type=Medicine     MaxCount=999    Items.Count()=60 Items[]tipo=InventoryItem8[]
+  Type=Balls        MaxCount=999    Items.Count()=30 Items[]tipo=InventoryItem8[]
+  Type=BattleItems  MaxCount=999    Items.Count()=20 Items[]tipo=InventoryItem8[]
+  Type=Berries      MaxCount=999    Items.Count()=80 Items[]tipo=InventoryItem8[]
+  Type=Items        MaxCount=999    Items.Count()=550 Items[]tipo=InventoryItem8[]
+  Type=TMHMs        MaxCount=999    Items.Count()=210 Items[]tipo=InventoryItem8[]
+  Type=Treasure     MaxCount=999    Items.Count()=100 Items[]tipo=InventoryItem8[]
+  Type=Candy        MaxCount=999    Items.Count()=100 Items[]tipo=InventoryItem8[]
+  Type=KeyItems     MaxCount=1      Items.Count()=64 Items[]tipo=InventoryItem8[]
+
+── Inventory: Gen9 — Escarlata (SL) ──
+  Inventory.Count() = 10, tipo colección = InventoryPouch9[]
+  Type=Medicine     MaxCount=999    Items.Count()=27 Items[]tipo=InventoryItem9[]
+  Type=Balls        MaxCount=999    Items.Count()=28 Items[]tipo=InventoryItem9[]
+  Type=BattleItems  MaxCount=999    Items.Count()=9 Items[]tipo=InventoryItem9[]
+  Type=Berries      MaxCount=999    Items.Count()=53 Items[]tipo=InventoryItem9[]
+  Type=Items        MaxCount=999    Items.Count()=257 Items[]tipo=InventoryItem9[]
+  Type=TMHMs        MaxCount=999    Items.Count()=230 Items[]tipo=InventoryItem9[]
+  Type=Treasure     MaxCount=999    Items.Count()=16 Items[]tipo=InventoryItem9[]
+  Type=Ingredients  MaxCount=999    Items.Count()=166 Items[]tipo=InventoryItem9[]
+  Type=KeyItems     MaxCount=1      Items.Count()=67 Items[]tipo=InventoryItem9[]
+  Type=Candy        MaxCount=999    Items.Count()=260 Items[]tipo=InventoryItem9[]
+
+
+  Stack Trace:
+     at Exxeguttor.Tests.InventoryApiDiagnosticTests.DiagnosticarApiInventory() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/InventoryApiDiagnosticTests.cs:line 96
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.InventoryApiDiagnosticTests.DiagnosticarGetItemStringsYItemStorage [6 ms]
+  Error Message:
+   ── PKHeX.Core.GameStrings ──
+  GetItemStrings(EntityContext context, GameVersion version) -> String[]
+  GetLocationName(Boolean isEggLocation, UInt16 location, Byte format, Byte generation, GameVersion version) -> String
+  GetLocations(Byte generation, GameVersion version) -> ILocationSet
+  GetLocationNames(Byte generation, GameVersion version, Int32 bankID) -> ReadOnlySpan`1
+  static GetTransporterName(LanguageID language) -> String
+  property ReadOnlySpan`1 HiddenPowerTypes
+  property LanguageID Language
+  property String EggName
+  property IReadOnlyList`1 Species
+  property IReadOnlyList`1 Item
+  property IReadOnlyList`1 Move
+  property IReadOnlyList`1 Ability
+  property IReadOnlyList`1 Types
+  property IReadOnlyList`1 Natures
+  field String[] specieslist
+  field String[] movelist
+  field String[] itemlist
+  field String[] abilitylist
+  field String[] types
+  field String[] natures
+  field String[] forms
+  field String[] memories
+  field String[] genloc
+  field String[] feeling6
+  field String[] feeling8
+  field String[] intensity
+  field String[] trainingbags
+  field String[] trainingstage
+  field String[] characteristics
+  field String[] groundtiletypes
+  field String[] balllist
+  field String[] gamelist
+  field String[] pokeblocks
+  field String[] ribbons
+  field LocationSet0 Gen2
+  field LocationSet0 Gen3
+  field LocationSet0 CXD
+  field LocationSet4 Gen4
+  field LocationSet6 Gen5
+  field LocationSet6 Gen6
+  field LocationSet6 Gen7
+  field LocationSet6 Gen7b
+  field LocationSet6 Gen8
+  field LocationSet6 Gen8a
+  field LocationSet6 Gen8b
+  field LocationSet6 Gen9
+  field LocationSet6 Gen9a
+  field String[] wallpapernames
+  field String[] puffs
+  field String[] walkercourses
+  field String[] uggoods
+  field String[] ugspheres
+  field String[] ugtraps
+  field String[] ugtreasures
+  field String[] seals
+  field String[] accessories
+  field String[] backdrops
+  field String[] poketchapps
+  field String[] console3ds
+  field String[] languageNames
+  field String[] wondercard7
+  field String[] wondercard8
+  field String[] wondercard9
+  field String[] donutFlavor
+  field String[] donutName
+  field RibbonStrings Ribbons
+
+── PKHeX.Core.ItemStorage1 ──
+  IsLegal(InventoryType type, Int32 itemIndex, Int32 itemCount) -> Boolean
+  GetItems(InventoryType type) -> ReadOnlySpan`1
+  static property ReadOnlySpan`1 General
+  static field ItemStorage1 Instance
+
+── PKHeX.Core.ItemStorage2 ──
+  static GetAllHeld() -> UInt16[]
+  IsLegal(InventoryType type, Int32 itemIndex, Int32 itemCount) -> Boolean
+  GetItems(InventoryType type) -> ReadOnlySpan`1
+  static property ReadOnlySpan`1 General
+  static property ReadOnlySpan`1 Balls
+  static property ReadOnlySpan`1 KeyGS
+  static property ReadOnlySpan`1 KeyCrystal
+  static property ReadOnlySpan`1 Machine
+  static field ItemStorage2 InstanceGS
+  static field ItemStorage2 InstanceC
+
+── PKHeX.Core.ItemStorage3E ──
+  IsLegal(InventoryType type, Int32 itemIndex, Int32 itemCount) -> Boolean
+  GetItems(InventoryType type) -> ReadOnlySpan`1
+  Constructor .ctor
+  static property ReadOnlySpan`1 Key
+  static field ItemStorage3E Instance
+
+── PKHeX.Core.ItemStorage3FRLG ──
+  IsLegal(InventoryType type, Int32 itemIndex, Int32 itemCount) -> Boolean
+  GetItems(InventoryType type) -> ReadOnlySpan`1
+  Constructor .ctor
+  static property ReadOnlySpan`1 Key
+  static field ItemStorage3FRLG Instance
+
+── PKHeX.Core.ItemStorage3RS ──
+  static IsTMHM(UInt16 itemID) -> Boolean
+  static IsTM(UInt16 itemID) -> Boolean
+  static IsHM(UInt16 itemID) -> Boolean
+  static GetAllHeld() -> UInt16[]
+  IsLegal(InventoryType type, Int32 itemIndex, Int32 itemCount) -> Boolean
+  GetItems(InventoryType type) -> ReadOnlySpan`1
+  Constructor .ctor
+  static property ReadOnlySpan`1 General
+  static property ReadOnlySpan`1 Key
+  static property ReadOnlySpan`1 Machine
+  static property ReadOnlySpan`1 MachineOnlyTM
+  static property ReadOnlySpan`1 Berry
+  static property ReadOnlySpan`1 Balls
+  static field ItemStorage3RS Instance
+
+── PKHeX.Core.IItemStorage ──
+  IsLegal(InventoryType type, Int32 itemIndex, Int32 itemCount) -> Boolean
+  GetItems(InventoryType type) -> ReadOnlySpan`1
+
+── GetItemStrings encontrado, params: EntityContext context, GameVersion version ──
+
+  Stack Trace:
+     at Exxeguttor.Tests.InventoryApiDiagnosticTests.DiagnosticarGetItemStringsYItemStorage() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/InventoryApiDiagnosticTests.cs:line 255
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.InventoryApiDiagnosticTests.DiagnosticarNombresTM [91 ms]
+  Error Message:
+   ── Tipos públicos con 'TM'/'Machine'/'ItemStorage' en el nombre ──
+  PKHeX.Core.IItemStorage
+  PKHeX.Core.IPersonalInfoTM
+  PKHeX.Core.ItemStorage1
+  PKHeX.Core.ItemStorage2
+  PKHeX.Core.ItemStorage3Colo
+  PKHeX.Core.ItemStorage3E
+  PKHeX.Core.ItemStorage3FRLG
+  PKHeX.Core.ItemStorage3FRLG_VC
+  PKHeX.Core.ItemStorage3RS
+  PKHeX.Core.ItemStorage3XD
+  PKHeX.Core.ItemStorage4
+  PKHeX.Core.ItemStorage4DP
+  PKHeX.Core.ItemStorage4HGSS
+  PKHeX.Core.ItemStorage4Pt
+  PKHeX.Core.ItemStorage5
+  PKHeX.Core.ItemStorage5B2W2
+  PKHeX.Core.ItemStorage5BW
+  PKHeX.Core.ItemStorage6AO
+  PKHeX.Core.ItemStorage6XY
+  PKHeX.Core.ItemStorage7GG
+  PKHeX.Core.ItemStorage7SM
+  PKHeX.Core.ItemStorage7USUM
+  PKHeX.Core.ItemStorage8BDSP
+  PKHeX.Core.ItemStorage8LA
+  PKHeX.Core.ItemStorage8SWSH
+  PKHeX.Core.ItemStorage9SV
+  PKHeX.Core.ItemStorage9ZA
+  PKHeX.Core.TechnicalMachine9a
+  PKHeX.Core.XoroMachineConsecutive
+  PKHeX.Core.XoroMachineSkip
+
+── Métodos públicos ESTÁTICOS con 'Item' Y 'Name' en el nombre (buscando algo tipo GetItemName(item, generation)) ──
+
+── Miembros públicos de GameStrings con 'Item' en el nombre ──
+  Method get_Item
+  Method GetItemStrings
+  Property Item
+
+── Miembros de IItemStorage (campo 'Info' de InventoryPouch era de este tipo) ──
+  IsLegal(InventoryType type, Int32 itemIndex, Int32 itemCount) -> Boolean
+  GetItems(InventoryType type) -> ReadOnlySpan`1
+
+── Tipos legacy Gen1/2 relacionados con TM (nombre con '1'/'2' + 'TM'/'Machine') ──
+
+  Stack Trace:
+     at Exxeguttor.Tests.InventoryApiDiagnosticTests.DiagnosticarNombresTM() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/InventoryApiDiagnosticTests.cs:line 207
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.InventoryApiDiagnosticTests.DiagnosticarIndicesTMHM [7 ms]
+  Error Message:
+   ── Gen1 — Rojo: pouch Items ──
+  GetAllItems() = 125 índices: [0, 1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250]
+  pouch.Items[] (slots físicos, Index crudo por slot):
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+
+── Gen2 — Oro: pouch TMHMs ──
+  GetAllItems() = 57 índices: [191, 192, 193, 194, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249]
+  pouch.Items[] (slots físicos, Index crudo por slot):
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+
+── Gen3 — Esmeralda (control, funciona bien): pouch TMHMs ──
+  GetAllItems() = 58 índices: [289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346]
+  pouch.Items[] (slots físicos, Index crudo por slot):
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+    Index=0 Count=0
+
+
+  Stack Trace:
+     at Exxeguttor.Tests.InventoryApiDiagnosticTests.DiagnosticarIndicesTMHM() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/InventoryApiDiagnosticTests.cs:line 141
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.CreationApiDiagnosticTests.DiagnosticarApiCreacion [9 ms]
+  Error Message:
+   ── PKM (instancia) ──
+  IsGenderValid() -> Boolean
+  RefreshAbility(Int32 n) -> Void
+  RefreshChecksum() -> Void
+  SetPIDGender(Byte gender) -> Void
+  SetPIDNature(Nature nature) -> Void
+  SetPIDUnown3(Byte form) -> Void
+  SetRandomIVs(IndividualValueSet& template) -> Void
+  SetRandomIVs(Int32 minFlawless) -> Void
+  SetRandomIVs(Span`1 ivs, IndividualValueSet& template) -> Void
+  SetRandomIVs(Span`1 ivs, Int32 minFlawless) -> Void
+  SetRandomIVsGO(Int32 minIV, Int32 maxIV) -> Void
+  SetRandomIVsGO(Span`1 ivs, Int32 minIV, Int32 maxIV) -> Void
+
+── SaveFile (instancia) ──
+  ClearBoxes(Int32 BoxStart, Int32 BoxEnd, Func`2 deleteCriteria) -> Int32
+  DeletePartySlot(Int32 slot) -> Void
+  GetBoxBinary(Int32 box) -> Byte[]
+  GetBoxData(IList`1 data, Int32 box, Int32 index) -> Void
+  GetBoxData(Int32 box) -> PKM[]
+  GetBoxOffset(Int32 box) -> Int32
+  GetBoxSlotAtIndex(Int32 box, Int32 slot) -> PKM
+  GetBoxSlotAtIndex(Int32 index) -> PKM
+  GetBoxSlotFlags(Int32 box, Int32 slot) -> StorageSlotSource
+  GetBoxSlotFlags(Int32 index) -> StorageSlotSource
+  GetBoxSlotFromIndex(Int32 index, Int32& box, Int32& slot) -> Void
+  GetBoxSlotOffset(Int32 box, Int32 slot) -> Int32
+  GetBoxSlotOffset(Int32 index) -> Int32
+  GetPartyOffset(Int32 slot) -> Int32
+  GetPartySlot(ReadOnlySpan`1 data) -> PKM
+  GetPartySlotAtIndex(Int32 index) -> PKM
+  GetStoredSlot(ReadOnlySpan`1 data) -> PKM
+  IsAnySlotLockedInBox(Int32 BoxStart, Int32 BoxEnd) -> Boolean
+  IsBoxSlotLocked(Int32 box, Int32 slot) -> Boolean
+  IsBoxSlotLocked(Int32 index) -> Boolean
+  IsBoxSlotOverwriteProtected(Int32 box, Int32 slot) -> Boolean
+  IsBoxSlotOverwriteProtected(Int32 index) -> Boolean
+  IsPartyAllEggs(Int32 except) -> Boolean
+  ModifyBoxes(Action`1 action, Int32 BoxStart, Int32 BoxEnd) -> Int32
+  MoveBox(Int32 box, Int32 insertBeforeBox) -> Boolean
+  NextOpenBoxSlot(Int32 lastKnownOccupied) -> Int32
+  SetBoxBinary(ReadOnlySpan`1 data, Int32 box) -> Boolean
+  SetBoxData(IList`1 value, Int32 box, Int32 index) -> Int32
+  SetBoxSlot(PKM pk, Span`1 data, EntityImportSettings settings) -> Void
+  SetBoxSlotAtIndex(PKM pk, Int32 box, Int32 slot, EntityImportSettings settings) -> Void
+  SetBoxSlotAtIndex(PKM pk, Int32 index, EntityImportSettings settings) -> Void
+  SetCaught(UInt16 species, Boolean caught) -> Void
+  SetData(ReadOnlySpan`1 input, Int32 offset) -> Void
+  SetData(Span`1 dest, ReadOnlySpan`1 input) -> Void
+  SetFlag(Int32 offset, Int32 bitIndex, Boolean value) -> Void
+  SetFlag(Span`1 data, Int32 offset, Int32 bitIndex, Boolean value) -> Void
+  SetPartySlot(PKM pk, Span`1 data, EntityImportSettings settings) -> Void
+  SetPartySlotAtIndex(PKM pk, Int32 index, EntityImportSettings settings) -> Void
+  SetPCBinary(ReadOnlySpan`1 data) -> Boolean
+  SetSeen(UInt16 species, Boolean seen) -> Void
+  SetSlotFormatParty(PKM pk, Span`1 data, EntityImportSettings settings) -> Void
+  SetSlotFormatStored(PKM pk, Span`1 data, EntityImportSettings settings) -> Void
+  SetString(Span`1 destBuffer, ReadOnlySpan`1 value, Int32 maxLength, StringConverterOption option) -> Int32
+  SortBoxes(Int32 BoxStart, Int32 BoxEnd, Func`3 sortMethod, Boolean reverse) -> Int32
+  SwapBox(Int32 box1, Int32 box2) -> Boolean
+
+── Tipos con 'Gender'/'EntityPID'/'Randomizer' en el ensamblado ──
+PKHeX.Core.DisplayGender9a
+PKHeX.Core.EntityGender
+PKHeX.Core.EntityPID
+PKHeX.Core.FixedGenderUtil
+PKHeX.Core.Gender
+PKHeX.Core.GenderApplicator
+PKHeX.Core.GenderDetailExtensions
+PKHeX.Core.GenderVerifier
+PKHeX.Core.GiftGender3
+PKHeX.Core.IFixedGender
+PKHeX.Core.IGenderDetail
+
+── PersonalInfo (instancia, especie 4) ──
+  GetAbility(Boolean second) -> Int32
+  GetAbilityAtIndex(Int32 abilityIndex) -> Int32
+  GetIndexOfAbility(Int32 abilityID) -> Int32
+
+
+  Stack Trace:
+     at Exxeguttor.Tests.CreationApiDiagnosticTests.DiagnosticarApiCreacion() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/CreationApiDiagnosticTests.cs:line 66
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.ItemStorageDiagnosticTests.DiagnosticarIsLegalVsCanContain [4 ms]
+  Error Message:
+   ── Gen2 — Oro ──
+  Pouch TMHMs: tipo real = InventoryPouchGB
+  Pouch Items: tipo real = InventoryPouchGB
+  Pouch KeyItems: tipo real = InventoryPouchGB
+  Pouch Balls: tipo real = InventoryPouchGB
+  Pouch PCItems: tipo real = InventoryPouchGB
+
+  TMHMs      item=191  "Shuca Berry"  CanContain=True
+  Items      item=3    "Great Ball"  CanContain=True
+  Items      item=17   "Potion"  CanContain=True
+  KeyItems   item=7    "Dive Ball"  CanContain=True
+  KeyItems   item=54   "Old Gateau"  CanContain=True
+  Balls      item=1    "Master Ball"  CanContain=True
+  Balls      item=4    "Poké Ball"  CanContain=True
+  PCItems    item=1    "Master Ball"  CanContain=True
+  PCItems    item=3    "Great Ball"  CanContain=True
+  PCItems    item=4    "Poké Ball"  CanContain=True
+  PCItems    item=7    "Dive Ball"  CanContain=True
+  PCItems    item=17   "Potion"  CanContain=True
+  PCItems    item=54   "Old Gateau"  CanContain=True
+  PCItems    item=191  "Shuca Berry"  CanContain=True
+
+
+  Stack Trace:
+     at Exxeguttor.Tests.ItemStorageDiagnosticTests.DiagnosticarIsLegalVsCanContain() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/ItemStorageDiagnosticTests.cs:line 57
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.LearnsetDiagnosticTests.DiagnosticarLearnsets(speciesId: 1, gameId: 6) [3 ms]
+  Error Message:
+   speciesId=1 gameId=6 totalEntries=50
+Method='egg' Level=0 LearnItem=<null> Move=charm
+Method='egg' Level=0 LearnItem=<null> Move=curse
+Method='egg' Level=0 LearnItem=<null> Move=grass-whistle
+Method='egg' Level=0 LearnItem=<null> Move=light-screen
+Method='egg' Level=0 LearnItem=<null> Move=magical-leaf
+Method='egg' Level=0 LearnItem=<null> Move=petal-dance
+Method='egg' Level=0 LearnItem=<null> Move=safeguard
+Method='egg' Level=0 LearnItem=<null> Move=skull-bash
+Method='levelup' Level=1 LearnItem=<null> Move=tackle
+Method='levelup' Level=4 LearnItem=<null> Move=growl
+Method='levelup' Level=7 LearnItem=<null> Move=leech-seed
+Method='levelup' Level=10 LearnItem=<null> Move=vine-whip
+Method='levelup' Level=15 LearnItem=<null> Move=poison-powder
+Method='levelup' Level=15 LearnItem=<null> Move=sleep-powder
+Method='levelup' Level=20 LearnItem=<null> Move=razor-leaf
+Method='levelup' Level=25 LearnItem=<null> Move=sweet-scent
+Method='levelup' Level=32 LearnItem=<null> Move=growth
+Method='levelup' Level=39 LearnItem=<null> Move=synthesis
+Method='levelup' Level=46 LearnItem=<null> Move=solar-beam
+Method='tm' Level=0 LearnItem='TM45' Move=attract
+  Stack Trace:
+     at Exxeguttor.Tests.LearnsetDiagnosticTests.DiagnosticarLearnsets(Int32 speciesId, Int32 gameId) in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/LearnsetDiagnosticTests.cs:line 27
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.LearnsetDiagnosticTests.DiagnosticarLearnsets(speciesId: 152, gameId: 6) [2 ms]
+  Error Message:
+   speciesId=152 gameId=6 totalEntries=49
+Method='egg' Level=0 LearnItem=<null> Move=ancient-power
+Method='egg' Level=0 LearnItem=<null> Move=counter
+Method='egg' Level=0 LearnItem=<null> Move=flail
+Method='egg' Level=0 LearnItem=<null> Move=grass-whistle
+Method='egg' Level=0 LearnItem=<null> Move=ingrain
+Method='egg' Level=0 LearnItem=<null> Move=leech-seed
+Method='egg' Level=0 LearnItem=<null> Move=nature-power
+Method='egg' Level=0 LearnItem=<null> Move=vine-whip
+Method='levelup' Level=1 LearnItem=<null> Move=growl
+Method='levelup' Level=1 LearnItem=<null> Move=tackle
+Method='levelup' Level=8 LearnItem=<null> Move=razor-leaf
+Method='levelup' Level=12 LearnItem=<null> Move=reflect
+Method='levelup' Level=15 LearnItem=<null> Move=poison-powder
+Method='levelup' Level=22 LearnItem=<null> Move=synthesis
+Method='levelup' Level=29 LearnItem=<null> Move=body-slam
+Method='levelup' Level=36 LearnItem=<null> Move=light-screen
+Method='levelup' Level=43 LearnItem=<null> Move=safeguard
+Method='levelup' Level=50 LearnItem=<null> Move=solar-beam
+Method='tm' Level=0 LearnItem='TM45' Move=attract
+Method='tm' Level=0 LearnItem='TM09' Move=bullet-seed
+  Stack Trace:
+     at Exxeguttor.Tests.LearnsetDiagnosticTests.DiagnosticarLearnsets(Int32 speciesId, Int32 gameId) in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/LearnsetDiagnosticTests.cs:line 27
+   at InvokeStub_LearnsetDiagnosticTests.DiagnosticarLearnsets(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Exxeguttor.Tests.BaseFormCreationTests.ZA_ofrece_Zygarde [4 ms]
+  Error Message:
+   Assert.DoesNotContain() Failure: Item found in set
+Set:   [10, 11, 12, 19, 20, ···]
+Found: 718
+  Stack Trace:
+     at Exxeguttor.Tests.BaseFormCreationTests.ZA_ofrece_Zygarde() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/BaseFormCreationTests.cs:line 40
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.DbCompatibilityTests.BundledDatabase_IsCompatibleWithThisApp [5 ms]
+  Error Message:
+   pokemon.db no es compatible: DbTooOld (1.2026.11.0)
+  Stack Trace:
+     at Exxeguttor.Tests.DbCompatibilityTests.BundledDatabase_IsCompatibleWithThisApp() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/DbCompatibilityTests.cs:line 103
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.EntityBlankDiagnosticTests.DiagnosticarEntityBlank [38 ms]
+  Error Message:
+   ── EntityBlank.GetBlank(save) [ITrainerInfo] ──
+  Ability (Int32) = 0
+  AbilityBit (Boolean) = False
+  AbilityNumber (Int32) = 1
+  Ball (Byte) = 0
+  Checksum (UInt16) = 0
+  ChecksumValid (Boolean) = True
+  CurrentLevel (Byte) = 1
+  EggMetDate (Nullable`1) = 
+  EncryptionConstant (UInt32) = 0
+  EV_ATK (Int32) = 0
+  EV_DEF (Int32) = 0
+  EV_HP (Int32) = 0
+  EV_SPA (Int32) = 0
+  EV_SPD (Int32) = 0
+  EV_SPE (Int32) = 0
+  FlagHasSpecies (Boolean) = False
+  Form (Byte) = 0
+  Format (Byte) = 3
+  Gender (Byte) = 2
+  HandlingTrainerGender (Byte) = 0
+  HasOriginalMetLevel (Boolean) = False
+  HasOriginalMetLocation (Boolean) = False
+  IsNicknamed (Boolean) = True
+  IsOriginValid (Boolean) = True
+  IV_ATK (Int32) = 0
+  IV_DEF (Int32) = 0
+  IV_HP (Int32) = 0
+  IV_SPA (Int32) = 0
+  IV_SPD (Int32) = 0
+  IV_SPE (Int32) = 0
+  Language (Int32) = 0
+  MaxAbilityID (Int32) = 77
+  MaxSpeciesID (UInt16) = 386
+  MaxStringLengthNickname (Int32) = 10
+  MetDate (Nullable`1) = 
+  MetDay (Byte) = 0
+  MetLevel (Byte) = 0
+  MetLocation (UInt16) = 0
+  MetMonth (Byte) = 0
+  MetYear (Byte) = 0
+  Move1 (UInt16) = 0
+  Move1_PP (Int32) = 0
+  Move1_PPUps (Int32) = 0
+  Move2 (UInt16) = 0
+  Move2_PP (Int32) = 0
+  Move2_PPUps (Int32) = 0
+  Move3 (UInt16) = 0
+  Move3_PP (Int32) = 0
+  Move3_PPUps (Int32) = 0
+  Move4 (UInt16) = 0
+  Move4_PP (Int32) = 0
+  Move4_PPUps (Int32) = 0
+  MoveCount (Int32) = 0
+  Moves (UInt16[]) = System.UInt16[]
+  Nature (Nature) = Hardy
+  Nickname (String) =           
+  NicknameTrash (Span`1) = <throw: NotSupportedException>
+  OriginalTrainerFriendship (Byte) = 0
+  OriginalTrainerGender (Byte) = 0
+  OriginalTrainerName (String) =        
+  OriginalTrainerTrash (Span`1) = <throw: NotSupportedException>
+  PID (UInt32) = 0
+  PIDAbility (Int32) = 0
+  SID16 (UInt16) = 0
+  Species (UInt16) = 0
+  SpeciesInternal (UInt16) = 0
+  Stat_Level (Byte) = 0
+  TID16 (UInt16) = 0
+  TrainerIDDisplayFormat (TrainerIDFormat) = SixteenBit
+  TrashCharCountNickname (Int32) = 10
+  Valid (Boolean) = True
+  Version (GameVersion) = Any
+
+── EntityBlank.GetIdealBlank(4, 0) [Charmander] ──
+  Ability (Int32) = 0
+  AbilityNumber (Int32) = 0
+  Ball (Byte) = 0
+  Checksum (UInt16) = 0
+  ChecksumValid (Boolean) = False
+  CurrentLevel (Byte) = 1
+  DynamaxLevel (Byte) = 0
+  EggMetDate (Nullable`1) = 
+  EncryptionConstant (UInt32) = 0
+  EV_ATK (Int32) = 0
+  EV_DEF (Int32) = 0
+  EV_HP (Int32) = 0
+  EV_SPA (Int32) = 0
+  EV_SPD (Int32) = 0
+  EV_SPE (Int32) = 0
+  Form (Byte) = 0
+  FormArgument (UInt32) = 0
+  FormArgumentElapsed (Byte) = 0
+  FormArgumentMaximum (Byte) = 0
+  FormArgumentRemain (Byte) = 0
+  Format (Byte) = 8
+  Gender (Byte) = 0
+  HandlingTrainerGender (Byte) = 0
+  HasOriginalMetLevel (Boolean) = False
+  HasOriginalMetLocation (Boolean) = False
+  IsNicknamed (Boolean) = False
+  IsOriginValid (Boolean) = True
+  IV_ATK (Int32) = 0
+  IV_DEF (Int32) = 0
+  IV_HP (Int32) = 0
+  IV_SPA (Int32) = 0
+  IV_SPD (Int32) = 0
+  IV_SPE (Int32) = 0
+  Language (Int32) = 0
+  MaxAbilityID (Int32) = 267
+  MaxSpeciesID (UInt16) = 898
+  MaxStringLengthNickname (Int32) = 12
+  MetDate (Nullable`1) = 
+  MetDay (Byte) = 0
+  MetLevel (Byte) = 0
+  MetLocation (UInt16) = 0
+  MetMonth (Byte) = 0
+  MetYear (Byte) = 0
+  Move1 (UInt16) = 0
+  Move1_PP (Int32) = 0
+  Move1_PPUps (Int32) = 0
+  Move2 (UInt16) = 0
+  Move2_PP (Int32) = 0
+  Move2_PPUps (Int32) = 0
+  Move3 (UInt16) = 0
+  Move3_PP (Int32) = 0
+  Move3_PPUps (Int32) = 0
+  Move4 (UInt16) = 0
+  Move4_PP (Int32) = 0
+  Move4_PPUps (Int32) = 0
+  MoveCount (Int32) = 0
+  Moves (UInt16[]) = System.UInt16[]
+  Nature (Nature) = Hardy
+  Nickname (String) = 
+  NicknameTrash (Span`1) = <throw: NotSupportedException>
+  OriginalTrainerFriendship (Byte) = 0
+  OriginalTrainerGender (Byte) = 0
+  OriginalTrainerMemory (Byte) = 0
+  OriginalTrainerMemoryFeeling (Byte) = 0
+  OriginalTrainerMemoryIntensity (Byte) = 0
+  OriginalTrainerMemoryVariable (UInt16) = 0
+  OriginalTrainerName (String) = 
+  OriginalTrainerTrash (Span`1) = <throw: NotSupportedException>
+  PID (UInt32) = 0
+  PIDAbility (Int32) = -1
+  SID16 (UInt16) = 0
+  Species (UInt16) = 0
+  Stat_Level (Byte) = 0
+  TID16 (UInt16) = 0
+  TrainerIDDisplayFormat (TrainerIDFormat) = SixDigit
+  TrashCharCountNickname (Int32) = 13
+  Valid (Boolean) = False
+  Version (GameVersion) = Any
+
+  Stack Trace:
+     at Exxeguttor.Tests.EntityBlankDiagnosticTests.DiagnosticarEntityBlank() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/EntityBlankDiagnosticTests.cs:line 72
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.WritePipelineRoundTripTests.Diagnostico_WriteNoExplotaPorGeneracion [237 ms]
+  Error Message:
+     Gen1 Rojo: Write() OK
+  Gen3 Esmeralda: Write() FALLÓ — ArgumentOutOfRangeException: Specified argument was out of the range of valid values.
+  Gen4 Diamante: Write() FALLÓ — ArgumentOutOfRangeException: Specified argument was out of the range of valid values.
+  Gen5 Negro: Write() OK
+  Gen6 X: Write() OK
+  Gen7 Sol: Write() OK
+  Gen8 Espada: Write() OK
+  Gen9 Escarlata: Write() OK
+
+  Stack Trace:
+     at Exxeguttor.Tests.WritePipelineRoundTripTests.Diagnostico_WriteNoExplotaPorGeneracion() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/WritePipelineRoundTripTests.cs:line 222
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.WritePipelineRoundTripTests.Diagnostico_ConvencionesDeNombreDeArchivo [19 ms]
+  Error Message:
+   ── Gen1 Rojo ──
+  save.Extension = ".sav"
+  save.Metadata.GetSuggestedExtension() = ".sav"
+  save.Metadata.GetBackupFileName("/tmp") = "/tmp/ [TEST (RD) - 0ː00ː00].bak"
+
+── Gen3 Esmeralda ──
+  save.Extension = ".sav"
+  save.Metadata.GetSuggestedExtension() = ".sav"
+  save.Metadata.GetBackupFileName("/tmp") = "/tmp/ [TEST (E) - 0ː00ː00].bak"
+
+── Gen8 Espada ──
+  save.Extension = ""
+  save.Metadata.GetSuggestedExtension() = ""
+  save.Metadata.GetBackupFileName("/tmp") = "/tmp/ [TEST (SW) - 1900-01-00 00ː00].bak"
+
+── Gen9 Escarlata ──
+  save.Extension = ""
+  save.Metadata.GetSuggestedExtension() = ""
+  save.Metadata.GetBackupFileName("/tmp") = "  GetBackupFileName FALLÓ: ArgumentOutOfRangeException: Year, Month, and Day parameters describe an un-representable DateTime. (esperable: BlankSaveFile.Get no inicializa fecha/hora jugada en SV, un save real del usuario sí la tiene siempre)
+
+
+  Stack Trace:
+     at Exxeguttor.Tests.WritePipelineRoundTripTests.Diagnostico_ConvencionesDeNombreDeArchivo() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/WritePipelineRoundTripTests.cs:line 249
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.CreatableSpeciesTests.ZA_oculta_especies_que_ya_no_salen_legales_con_PKHeX_26 [1 ms]
+  Error Message:
+   Assert.Contains() Failure: Item not found in set
+Set:       [10, 11, 12, 19, 20, ···]
+Not found: 27
+  Stack Trace:
+     at Exxeguttor.Tests.CreatableSpeciesTests.ZA_oculta_especies_que_ya_no_salen_legales_con_PKHeX_26() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/CreatableSpeciesTests.cs:line 26
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Exxeguttor.Tests.BagItemCategoryDiagnosticTests.DiagnosticarCategorizacionDeItems [52 ms]
+  Error Message:
+   ── Gen1 — Rojo ──
+  Pouches: Items, PCItems
+  itemId=1   DB="Master Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=2   DB="Ultra Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=3   DB="Great Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=4   DB="Poké Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=5   DB="Safari Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=6   DB="Net Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=10  DB="Timer Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=11  DB="Luxury Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=12  DB="Premier Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=13  DB="Dusk Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=14  DB="Heal Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=15  DB="Quick Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=16  DB="Cherish Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=17  DB="Potion"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=18  DB="Antidote"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=19  DB="Burn Heal"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=20  DB="Ice Heal"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=29  DB="Max Revive"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=30  DB="Fresh Water"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=31  DB="Soda Pop"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=32  DB="Lemonade"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=33  DB="Moomoo Milk"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=34  DB="Energy Powder"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=35  DB="Energy Root"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=36  DB="Heal Powder"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=37  DB="Revival Herb"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=38  DB="Ether"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=39  DB="Max Ether"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=40  DB="Elixir"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=41  DB="Max Elixir"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=42  DB="Lava Cookie"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=43  DB="Berry Juice"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=45  DB="HP Up"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=46  DB="Protein"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=47  DB="Iron"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=48  DB="Carbos"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=49  DB="Calcium"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=51  DB="PP Up"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=52  DB="Zinc"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=53  DB="PP Max"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=54  DB="Old Gateau"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=55  DB="Guard Spec."  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=56  DB="Dire Hit"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=57  DB="X Attack"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=58  DB="X Defense"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=60  DB="X Accuracy"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=61  DB="X Sp. Atk"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=62  DB="X Sp. Def"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=63  DB="Poké Doll"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=64  DB="Fluffy Tail"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=65  DB="Blue Flute"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=66  DB="Yellow Flute"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=67  DB="Red Flute"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=68  DB="Black Flute"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=69  DB="White Flute"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=70  DB="Shoal Salt"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=71  DB="Shoal Shell"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=72  DB="Red Shard"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=73  DB="Blue Shard"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=74  DB="Yellow Shard"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=75  DB="Green Shard"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=76  DB="Super Repel"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=77  DB="Max Repel"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=78  DB="Escape Rope"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=79  DB="Repel"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=80  DB="Sun Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=81  DB="Moon Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=82  DB="Fire Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=83  DB="Thunder Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=196 DB="Kasib Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=197 DB="Haban Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=198 DB="Colbur Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=199 DB="Babiri Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=200 DB="Chilan Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=201 DB="Liechi Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=202 DB="Ganlon Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=203 DB="Salac Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=204 DB="Petaya Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=205 DB="Apicot Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=206 DB="Lansat Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=207 DB="Starf Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=208 DB="Enigma Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=209 DB="Micle Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=210 DB="Custap Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=211 DB="Jaboca Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=212 DB="Rowap Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=213 DB="Bright Powder"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=214 DB="White Herb"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=215 DB="Macho Brace"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=216 DB="Exp. Share"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=217 DB="Quick Claw"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=218 DB="Soothe Bell"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=219 DB="Mental Herb"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=220 DB="Choice Band"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=221 DB="King’s Rock"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=222 DB="Silver Powder"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=223 DB="Amulet Coin"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=224 DB="Cleanse Tag"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=225 DB="Soul Dew"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=226 DB="Deep Sea Tooth"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=227 DB="Deep Sea Scale"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=228 DB="Smoke Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=229 DB="Everstone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=230 DB="Focus Band"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=231 DB="Lucky Egg"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=232 DB="Scope Lens"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=233 DB="Metal Coat"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=234 DB="Leftovers"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=235 DB="Dragon Scale"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=236 DB="Light Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=237 DB="Soft Sand"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=238 DB="Hard Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=239 DB="Miracle Seed"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=240 DB="Black Glasses"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=241 DB="Black Belt"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=242 DB="Magnet"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=243 DB="Mystic Water"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=244 DB="Sharp Beak"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=245 DB="Poison Barb"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=246 DB="Never-Melt Ice"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=247 DB="Spell Tag"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=248 DB="Twisted Spoon"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=249 DB="Charcoal"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=250 DB="Dragon Fang"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+
+── Gen2 — Oro ──
+  Pouches: TMHMs, Items, KeyItems, Balls, PCItems
+  itemId=1   DB="Master Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=2   DB="Ultra Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=3   DB="Great Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=4   DB="Poké Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=5   DB="Safari Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=7   DB="Dive Ball"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=8   DB="Nest Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=9   DB="Repeat Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=10  DB="Timer Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=11  DB="Luxury Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=12  DB="Premier Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=13  DB="Dusk Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=14  DB="Heal Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=15  DB="Quick Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=16  DB="Cherish Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=17  DB="Potion"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=18  DB="Antidote"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=19  DB="Burn Heal"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=20  DB="Ice Heal"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=21  DB="Awakening"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=22  DB="Paralyze Heal"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=23  DB="Full Restore"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=24  DB="Max Potion"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=26  DB="Super Potion"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=27  DB="Full Heal"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=28  DB="Revive"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=29  DB="Max Revive"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=30  DB="Fresh Water"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=31  DB="Soda Pop"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=32  DB="Lemonade"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=33  DB="Moomoo Milk"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=34  DB="Energy Powder"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=35  DB="Energy Root"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=36  DB="Heal Powder"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=37  DB="Revival Herb"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=38  DB="Ether"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=39  DB="Max Ether"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=40  DB="Elixir"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=41  DB="Max Elixir"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=42  DB="Lava Cookie"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=43  DB="Berry Juice"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=44  DB="Sacred Ash"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=46  DB="Protein"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=47  DB="Iron"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=48  DB="Carbos"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=49  DB="Calcium"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=51  DB="PP Up"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=52  DB="Zinc"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=53  DB="PP Max"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=54  DB="Old Gateau"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=55  DB="Guard Spec."  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=57  DB="X Attack"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=58  DB="X Defense"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=59  DB="X Speed"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=60  DB="X Accuracy"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=61  DB="X Sp. Atk"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=62  DB="X Sp. Def"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=63  DB="Poké Doll"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=64  DB="Fluffy Tail"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=65  DB="Blue Flute"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=66  DB="Yellow Flute"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=67  DB="Red Flute"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=68  DB="Black Flute"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=69  DB="White Flute"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=71  DB="Shoal Shell"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=72  DB="Red Shard"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=73  DB="Blue Shard"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=74  DB="Yellow Shard"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=75  DB="Green Shard"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=76  DB="Super Repel"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=77  DB="Max Repel"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=78  DB="Escape Rope"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=79  DB="Repel"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=80  DB="Sun Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=81  DB="Moon Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=82  DB="Fire Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=83  DB="Thunder Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=84  DB="Water Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=85  DB="Leaf Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=86  DB="Tiny Mushroom"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=87  DB="Big Mushroom"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=88  DB="Pearl"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=89  DB="Big Pearl"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=91  DB="Star Piece"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=92  DB="Nugget"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=93  DB="Heart Scale"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=94  DB="Honey"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=95  DB="Growth Mulch"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=96  DB="Damp Mulch"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=97  DB="Stable Mulch"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=98  DB="Gooey Mulch"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=99  DB="Root Fossil"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=101 DB="Helix Fossil"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=102 DB="Dome Fossil"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=103 DB="Old Amber"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=104 DB="Armor Fossil"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=105 DB="Skull Fossil"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=106 DB="Rare Bone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=107 DB="Shiny Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=108 DB="Dusk Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=109 DB="Dawn Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=110 DB="Oval Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=111 DB="Odd Keystone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=112 DB="Griseous Orb"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=113 DB="Tea"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=114 DB="(sin nombre en DB)"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=117 DB="Shock Drive"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=118 DB="Burn Drive"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=119 DB="Chill Drive"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=121 DB="Pokémon Box Link"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=122 DB="Medicine Pocket"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=123 DB="TM Case"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=124 DB="Candy Jar"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=125 DB="Power-Up Pocket"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=126 DB="Clothing Trunk"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=127 DB="Catching Pocket"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=128 DB="Battle Pocket"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=130 DB="(sin nombre en DB)"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=131 DB="(sin nombre en DB)"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=132 DB="(sin nombre en DB)"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=133 DB="(sin nombre en DB)"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=134 DB="Sweet Heart"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=138 DB="Favored Mail"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=139 DB="RSVP Mail"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=140 DB="Thanks Mail"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=143 DB="Reply Mail"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=144 DB="Bridge Mail S"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=146 DB="Bridge Mail T"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=150 DB="Chesto Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=151 DB="Pecha Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=152 DB="Rawst Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=156 DB="Persim Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=157 DB="Lum Berry"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=158 DB="Sitrus Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=159 DB="Figy Berry"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=160 DB="Wiki Berry"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=161 DB="Mago Berry"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=163 DB="Iapapa Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=164 DB="Razz Berry"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=165 DB="Bluk Berry"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=166 DB="Nanab Berry"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=167 DB="Wepear Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=168 DB="Pinap Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=169 DB="Pomeg Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=170 DB="Kelpsy Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=172 DB="Hondew Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=173 DB="Grepa Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=174 DB="Tamato Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=175 DB="Cornn Berry"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=178 DB="Nomel Berry"  pouches=[KeyItems, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=180 DB="Pamtre Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=181 DB="Watmel Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=182 DB="Durin Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=183 DB="Belue Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=184 DB="Occa Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=185 DB="Passho Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=186 DB="Wacan Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=187 DB="Rindo Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=188 DB="Yache Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=189 DB="Chople Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=191 DB="Shuca Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=192 DB="Coba Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=193 DB="Payapa Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=194 DB="Tanga Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=196 DB="Kasib Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=197 DB="Haban Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=198 DB="Colbur Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=199 DB="Babiri Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=200 DB="Chilan Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=201 DB="Liechi Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=202 DB="Ganlon Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=203 DB="Salac Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=204 DB="Petaya Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=205 DB="Apicot Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=206 DB="Lansat Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=207 DB="Starf Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=208 DB="Enigma Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=209 DB="Micle Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=210 DB="Custap Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=211 DB="Jaboca Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=212 DB="Rowap Berry"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=213 DB="Bright Powder"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=214 DB="White Herb"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=215 DB="Macho Brace"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=216 DB="Exp. Share"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=217 DB="Quick Claw"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=218 DB="Soothe Bell"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=219 DB="Mental Herb"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=221 DB="King’s Rock"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=222 DB="Silver Powder"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=223 DB="Amulet Coin"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=224 DB="Cleanse Tag"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=225 DB="Soul Dew"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=226 DB="Deep Sea Tooth"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=227 DB="Deep Sea Scale"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=228 DB="Smoke Ball"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=229 DB="Everstone"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=230 DB="Focus Band"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=231 DB="Lucky Egg"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=232 DB="Scope Lens"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=233 DB="Metal Coat"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=234 DB="Leftovers"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=235 DB="Dragon Scale"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=236 DB="Light Ball"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=237 DB="Soft Sand"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=238 DB="Hard Stone"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=239 DB="Miracle Seed"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=240 DB="Black Glasses"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=241 DB="Black Belt"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=242 DB="Magnet"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=243 DB="Mystic Water"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=244 DB="Sharp Beak"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=245 DB="Poison Barb"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=246 DB="Never-Melt Ice"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=247 DB="Spell Tag"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=248 DB="Twisted Spoon"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=249 DB="Charcoal"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+
+── Gen3 — Esmeralda ──
+  Pouches: Items, KeyItems, Balls, TMHMs, Berries, PCItems
+  itemId=1   DB="Master Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=2   DB="Ultra Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=3   DB="Great Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=4   DB="Poké Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=5   DB="Safari Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=6   DB="Net Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=7   DB="Dive Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=8   DB="Nest Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=9   DB="Repeat Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=10  DB="Timer Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=11  DB="Luxury Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=12  DB="Premier Ball"  pouches=[Balls, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=13  DB="Dusk Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=14  DB="Heal Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=15  DB="Quick Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=16  DB="Cherish Ball"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=17  DB="Potion"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=18  DB="Antidote"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=19  DB="Burn Heal"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=20  DB="Ice Heal"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=21  DB="Awakening"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=22  DB="Paralyze Heal"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=23  DB="Full Restore"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=24  DB="Max Potion"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=25  DB="Hyper Potion"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=26  DB="Super Potion"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=27  DB="Full Heal"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=28  DB="Revive"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=29  DB="Max Revive"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=30  DB="Fresh Water"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=31  DB="Soda Pop"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=32  DB="Lemonade"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=33  DB="Moomoo Milk"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=34  DB="Energy Powder"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=35  DB="Energy Root"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=36  DB="Heal Powder"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=37  DB="Revival Herb"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=38  DB="Ether"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=39  DB="Max Ether"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=40  DB="Elixir"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=41  DB="Max Elixir"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=42  DB="Lava Cookie"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=43  DB="Berry Juice"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=44  DB="Sacred Ash"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=45  DB="HP Up"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=46  DB="Protein"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=47  DB="Iron"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=48  DB="Carbos"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=49  DB="Calcium"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=50  DB="Rare Candy"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=51  DB="PP Up"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=63  DB="Poké Doll"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=64  DB="Fluffy Tail"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=65  DB="Blue Flute"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=66  DB="Yellow Flute"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=67  DB="Red Flute"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=68  DB="Black Flute"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=69  DB="White Flute"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=70  DB="Shoal Salt"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=71  DB="Shoal Shell"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=73  DB="Blue Shard"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=74  DB="Yellow Shard"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=75  DB="Green Shard"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=76  DB="Super Repel"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=77  DB="Max Repel"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=78  DB="Escape Rope"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=79  DB="Repel"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=80  DB="Sun Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=81  DB="Moon Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=83  DB="Thunder Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=84  DB="Water Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=85  DB="Leaf Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=86  DB="Tiny Mushroom"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=93  DB="Heart Scale"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=94  DB="Honey"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=95  DB="Growth Mulch"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=96  DB="Damp Mulch"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=97  DB="Stable Mulch"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=98  DB="Gooey Mulch"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=103 DB="Old Amber"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=104 DB="Armor Fossil"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=106 DB="Rare Bone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=107 DB="Shiny Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=108 DB="Dusk Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=109 DB="Dawn Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=110 DB="Oval Stone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=111 DB="Odd Keystone"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=121 DB="Pokémon Box Link"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=122 DB="Medicine Pocket"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=123 DB="TM Case"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=124 DB="Candy Jar"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=125 DB="Power-Up Pocket"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=126 DB="Clothing Trunk"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=127 DB="Catching Pocket"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=128 DB="Battle Pocket"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=129 DB="(sin nombre en DB)"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=130 DB="(sin nombre en DB)"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=131 DB="(sin nombre en DB)"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=132 DB="(sin nombre en DB)"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=133 DB="(sin nombre en DB)"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=134 DB="Sweet Heart"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=135 DB="Adamant Orb"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=136 DB="Lustrous Orb"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=137 DB="Greet Mail"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=138 DB="Favored Mail"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=139 DB="RSVP Mail"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=140 DB="Thanks Mail"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=141 DB="Inquiry Mail"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=142 DB="Like Mail"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=143 DB="Reply Mail"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=144 DB="Bridge Mail S"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=145 DB="Bridge Mail D"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=146 DB="Bridge Mail T"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=147 DB="Bridge Mail V"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=148 DB="Bridge Mail M"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=149 DB="Cheri Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=150 DB="Chesto Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=151 DB="Pecha Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=152 DB="Rawst Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=153 DB="Aspear Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=154 DB="Leppa Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=155 DB="Oran Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=156 DB="Persim Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=157 DB="Lum Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=158 DB="Sitrus Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=159 DB="Figy Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=160 DB="Wiki Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=161 DB="Mago Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=162 DB="Aguav Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=163 DB="Iapapa Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=164 DB="Razz Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=165 DB="Bluk Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=166 DB="Nanab Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=167 DB="Wepear Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=168 DB="Pinap Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=169 DB="Pomeg Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=170 DB="Kelpsy Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=171 DB="Qualot Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=172 DB="Hondew Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=173 DB="Grepa Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=174 DB="Tamato Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=175 DB="Cornn Berry"  pouches=[Berries, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=179 DB="Spelon Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=180 DB="Pamtre Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=181 DB="Watmel Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=182 DB="Durin Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=183 DB="Belue Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=184 DB="Occa Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=185 DB="Passho Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=186 DB="Wacan Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=187 DB="Rindo Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=188 DB="Yache Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=189 DB="Chople Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=190 DB="Kebia Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=191 DB="Shuca Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=192 DB="Coba Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=193 DB="Payapa Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=194 DB="Tanga Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=195 DB="Charti Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=196 DB="Kasib Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=197 DB="Haban Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=198 DB="Colbur Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=199 DB="Babiri Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=200 DB="Chilan Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=201 DB="Liechi Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=202 DB="Ganlon Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=203 DB="Salac Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=204 DB="Petaya Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=205 DB="Apicot Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=206 DB="Lansat Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=207 DB="Starf Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=208 DB="Enigma Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=209 DB="Micle Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=210 DB="Custap Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=211 DB="Jaboca Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=212 DB="Rowap Berry"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=213 DB="Bright Powder"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=214 DB="White Herb"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=215 DB="Macho Brace"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=216 DB="Exp. Share"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=217 DB="Quick Claw"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=218 DB="Soothe Bell"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=219 DB="Mental Herb"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=220 DB="Choice Band"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=221 DB="King’s Rock"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=222 DB="Silver Powder"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=223 DB="Amulet Coin"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=224 DB="Cleanse Tag"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=225 DB="Soul Dew"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=254 DB="Sea Incense"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=255 DB="Lax Incense"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=256 DB="Lucky Punch"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=257 DB="Metal Powder"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=258 DB="Thick Club"  pouches=[Items, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=259 DB="Leek"  pouches=[KeyItems]
+  itemId=260 DB="Red Scarf"  pouches=[KeyItems]
+  itemId=261 DB="Blue Scarf"  pouches=[KeyItems]
+  itemId=262 DB="Pink Scarf"  pouches=[KeyItems]
+  itemId=263 DB="Green Scarf"  pouches=[KeyItems]
+  itemId=264 DB="Yellow Scarf"  pouches=[KeyItems]
+  itemId=265 DB="Wide Lens"  pouches=[KeyItems]
+  itemId=266 DB="Muscle Band"  pouches=[KeyItems]
+  itemId=268 DB="Expert Belt"  pouches=[KeyItems]
+  itemId=269 DB="Light Clay"  pouches=[KeyItems]
+  itemId=270 DB="Life Orb"  pouches=[KeyItems]
+  itemId=271 DB="Power Herb"  pouches=[KeyItems]
+  itemId=272 DB="Toxic Orb"  pouches=[KeyItems]
+  itemId=273 DB="Flame Orb"  pouches=[KeyItems]
+  itemId=274 DB="Quick Powder"  pouches=[KeyItems]
+  itemId=275 DB="Focus Sash"  pouches=[KeyItems]
+  itemId=278 DB="Iron Ball"  pouches=[KeyItems]
+  itemId=279 DB="Lagging Tail"  pouches=[KeyItems]
+  itemId=280 DB="Destiny Knot"  pouches=[KeyItems]
+  itemId=281 DB="Black Sludge"  pouches=[KeyItems]
+  itemId=282 DB="Icy Rock"  pouches=[KeyItems]
+  itemId=283 DB="Smooth Rock"  pouches=[KeyItems]
+  itemId=284 DB="Heat Rock"  pouches=[KeyItems]
+  itemId=285 DB="Damp Rock"  pouches=[KeyItems]
+  itemId=286 DB="Grip Claw"  pouches=[KeyItems]
+  itemId=287 DB="Choice Scarf"  pouches=[KeyItems]
+  itemId=288 DB="Sticky Barb"  pouches=[KeyItems]
+  itemId=289 DB="Power Bracer"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=290 DB="Power Belt"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=291 DB="Power Lens"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=292 DB="Power Band"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=293 DB="Power Anklet"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=294 DB="Power Weight"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=295 DB="Shed Shell"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=296 DB="Big Root"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=297 DB="Choice Specs"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=298 DB="Flame Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=299 DB="Splash Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=300 DB="Zap Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=301 DB="Meadow Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=302 DB="Icicle Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=303 DB="Fist Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=304 DB="Toxic Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=305 DB="Earth Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=306 DB="Sky Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=307 DB="Mind Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=308 DB="Insect Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=309 DB="Stone Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=310 DB="Spooky Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=311 DB="Draco Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=312 DB="Dread Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=313 DB="Iron Plate"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=314 DB="Odd Incense"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=315 DB="Rock Incense"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=316 DB="Full Incense"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=317 DB="Wave Incense"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=318 DB="Rose Incense"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=319 DB="Luck Incense"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=320 DB="Pure Incense"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=321 DB="Protector"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=322 DB="Electirizer"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=323 DB="Magmarizer"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=324 DB="Dubious Disc"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=325 DB="Reaper Cloth"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=326 DB="Razor Claw"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=327 DB="Razor Fang"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=328 DB="TM01"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=329 DB="TM02"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=330 DB="TM03"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=331 DB="TM04"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=332 DB="TM05"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=333 DB="TM06"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=334 DB="TM07"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=335 DB="TM08"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=336 DB="TM09"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=337 DB="TM10"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=338 DB="TM11"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=339 DB="TM12"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=340 DB="TM13"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=341 DB="TM14"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=342 DB="TM15"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=343 DB="TM16"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=344 DB="TM17"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=345 DB="TM18"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=346 DB="TM19"  pouches=[TMHMs, PCItems]  ⚠️ EN MÁS DE UN POUCH
+  itemId=370 DB="TM43"  pouches=[KeyItems]
+  itemId=371 DB="TM44"  pouches=[KeyItems]
+  itemId=372 DB="TM45"  pouches=[KeyItems]
+  itemId=375 DB="TM48"  pouches=[KeyItems]
+  itemId=376 DB="TM49"  pouches=[KeyItems]
+
+
+  Stack Trace:
+     at Exxeguttor.Tests.BagItemCategoryDiagnosticTests.DiagnosticarCategorizacionDeItems() in /home/erick/Documents/AppsIA/Exxeguttor/exxeguttor-project/exxeguttor_fork/proyecto/max-potion/tests/Exxeguttor.Tests/BagItemCategoryDiagnosticTests.cs:line 58
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:    15, Passed:   734, Skipped:     0, Total:   749, Duration: 53 s - Exxeguttor.Tests.dll (net10.0)

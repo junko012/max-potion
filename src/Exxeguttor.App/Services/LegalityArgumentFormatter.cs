@@ -36,10 +36,6 @@ public static class LegalityArgumentFormatter
                  or LegalityCheckResultCode.HintEvolvesToRareForm_0)
             return null; // informativos — se disparan con GetValid(...), nunca un problema real.
 
-        if (code is LegalityCheckResultCode.BulkAssignedMegaStoneNotFound_0)
-            return null; // pertenece al análisis de TODO el save (DuplicateMegaChecker), no
-                          // al LegalityAnalysis por Pokémon que usa este editor.
-
         if (code is LegalityCheckResultCode.MemoryArgBadSpecies_H1
                  or LegalityCheckResultCode.MemoryArgBadMove_H1
                  or LegalityCheckResultCode.MemoryArgBadItem_H1)
@@ -61,16 +57,18 @@ public static class LegalityArgumentFormatter
                           // puntual que ofrecer (reglas generales tipo "N Ultra Bestias
                           // perfectas" sin encuentro identificable).
 
-        if (code.IsMove())
+        if (code.IsMove)
             return FormatMoveArgument(code, result, pkm);
 
-        if (code.IsLanguage())
+        if (code.IsLanguage)
             return FormatLanguageArgument(code, result, pkm);
 
-        if (code.IsMemory())
+        if (code.IsMemory)
             return FormatMemoryArgument(code, result, pkm);
 
-        if (code.IsArgument())
+        // PKHeX 26: los códigos con dos argumentos (MovePP*_01: ranura y valor) salen de IsArgument.
+        // Aquí solo se usa el primero (la ranura), igual que antes.
+        if (code.IsArgument || code.IsArgument2)
             return FormatPlainArgument(code, result, pkm);
 
         // Nivel "Complejo" (>= FirstComplex en el enum) — cubierto caso por caso, no todos
@@ -193,11 +191,11 @@ public static class LegalityArgumentFormatter
                     Source = FieldFixSource.DirectArgument,
                 };
 
-            case LegalityCheckResultCode.MovePPTooHigh_0:
-            case LegalityCheckResultCode.MovePPUpsTooHigh_0:
+            case LegalityCheckResultCode.MovePPTooHigh_01:
+            case LegalityCheckResultCode.MovePPUpsTooHigh_01:
             {
                 var slot = result.Argument; // 1-4, ver MovePPVerifier.cs (i + 1)
-                var ppUps = code is LegalityCheckResultCode.MovePPUpsTooHigh_0;
+                var ppUps = code is LegalityCheckResultCode.MovePPUpsTooHigh_01;
                 return new FieldFix
                 {
                     FieldId = ppUps ? $"Move{slot}_PPUps" : $"Move{slot}_PP",
@@ -211,7 +209,7 @@ public static class LegalityArgumentFormatter
                 };
             }
 
-            case LegalityCheckResultCode.MovePPExpectHealed_0:
+            case LegalityCheckResultCode.MovePPExpectHealed_01:
             {
                 var slot = result.Argument;
                 return new FieldFix
