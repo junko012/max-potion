@@ -13,7 +13,7 @@ A Pokémon save file editor, native to Linux and also available on other platfor
 
 Max Potion started from a personal need. On Linux I was using web-based PKHeX implementations and never quite liked them, so I set out to build a native version. Drawing on what I learned in my student years, I aimed for a coherent, easy-to-use interface..
 
-- **Works offline.** The data ships inside the app, in a SQLite database ([max-potion-database](https://github.com/junko012/max-potion-database)) that other projects can reuse.
+- **Works offline.** The only network request is a version check against GitHub when the app starts (it fails silently without a connection). The data ships inside the app, in a SQLite database ([max-potion-database](https://github.com/junko012/max-potion-database)) that other projects can reuse.
 - **Built-in movesets and learnsets**, with a move picker and recommended sets.
 - **Legality that explains itself:** diagnosis, automatic fixes and "Recreate with a valid encounter".
 - **13 interface languages**, with the data language selectable independently.
@@ -57,25 +57,25 @@ Packages include the app, the database and all 13 interface languages (there is 
 ### Fedora / openSUSE
 ```bash
 sudo rpm --import maxpotion-signing-key.asc
-sudo dnf install ./maxpotion-1.0.3-1.x86_64.rpm      # openSUSE: sudo zypper install ./maxpotion-1.0.3-1.x86_64.rpm
+sudo dnf install ./maxpotion-1.1.0-1.x86_64.rpm      # openSUSE: sudo zypper install ./maxpotion-1.1.0-1.x86_64.rpm
 ```
 
 ### Ubuntu / Debian
 ```bash
-sudo apt install ./maxpotion_1.0.3_amd64.deb
+sudo apt install ./maxpotion_1.1.0_amd64.deb
 ```
 
 ### AppImage (any distro)
 ```bash
-chmod +x MaxPotion-1.0.3-x86_64.AppImage
-./MaxPotion-1.0.3-x86_64.AppImage
+chmod +x MaxPotion-1.1.0-x86_64.AppImage
+./MaxPotion-1.1.0-x86_64.AppImage
 ```
 If it does not start because FUSE is missing, run it with `--appimage-extract-and-run`.
 
 ### Portable (any distro)
 ```bash
-tar -xzf MaxPotion-1.0.3-linux-x64.tar.gz
-./MaxPotion-1.0.3-linux-x64/maxpotion
+tar -xzf MaxPotion-1.1.0-linux-x64.tar.gz
+./MaxPotion-1.1.0-linux-x64/maxpotion
 ```
 
 ### Windows

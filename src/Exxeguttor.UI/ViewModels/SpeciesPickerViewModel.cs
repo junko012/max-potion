@@ -43,6 +43,13 @@ public class SpeciesPickerViewModel : INotifyPropertyChanged
     private readonly LocalizationService _loc;
     public LocalizationService Loc => _loc;
     private int _lastResultCount;
+    private int _lastFormCount;
+
+    /// <summary>«328 especies · 88 formas» cuando hay tarjetas de formas (las especies coinciden con el total de la
+    /// Pokédex); «N resultados» si no hay ninguna.</summary>
+    private string FormatResultCount(int total, int forms) => forms > 0
+        ? string.Format(_loc["Picker_ResultsBreakdown"], total - forms, forms)
+        : string.Format(_loc["Picker_Results"], total);
 
     public SpeciesPickerViewModel(LocalizationService loc)
     {
@@ -118,7 +125,7 @@ public class SpeciesPickerViewModel : INotifyPropertyChanged
     public void OnLocaleChanged()
     {
         InvalidateCatalogIfLanguageChanged();
-        if (_resultCountText.Length > 0) ResultCountText = string.Format(_loc["Picker_Results"], _lastResultCount);
+        if (_resultCountText.Length > 0) ResultCountText = FormatResultCount(_lastResultCount, _lastFormCount);
         foreach (var chip in TypeChips) chip.RefreshLabel();
     }
 
@@ -753,7 +760,8 @@ public class SpeciesPickerViewModel : INotifyPropertyChanged
     private void FinishRecalc(List<SpeciesPickerItemViewModel> list)
     {
         _lastResultCount = list.Count;
-        ResultCountText  = string.Format(_loc["Picker_Results"], list.Count);
+        _lastFormCount   = list.Count(x => x.Form != 0);
+        ResultCountText  = FormatResultCount(_lastResultCount, _lastFormCount);
 
         // Cambió el set filtrado (búsqueda o tipo) — el índice anterior ya no tiene sentido
         // (podría apuntar a una especie que el nuevo filtro excluye), así que vuelve siempre

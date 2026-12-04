@@ -43,6 +43,10 @@ public static class AppInfo
     public static string PkhexVersion =>
         typeof(PKHeX.Core.SaveFile).Assembly.GetName().Version?.ToString(3) ?? "?";
 
+    /// <summary>Versión de la <c>pokemon.db</c> cargada (<c>S.AAAA.MM.R</c>), o «?» si falta o no se puede leer.</summary>
+    public static string DatabaseVersion =>
+        Exxeguttor.App.Services.PokemonDatabase.Instance.Compatibility.Info?.Full ?? "?";
+
     public static string AvaloniaVersion =>
         typeof(Avalonia.Application).Assembly.GetName().Version?.ToString(3) ?? "?";
 }
